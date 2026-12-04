@@ -93,4 +93,4 @@ All in `<skill-dir>/scripts/`:
 
 ## Sources
 
-Merged from Hallmark (MIT), Impeccable (Apache 2.0) and taste-skill (MIT); commits in `UPSTREAM.md`, licences in `licenses/`.
+Merged from Hallmark (MIT), Impeccable (Apache 2.0), taste-skill (MIT), anti-slop (MIT) and Gemini Frontend Design from demolab (Apache 2.0); commits in `UPSTREAM.md`, licences in `licenses/`.

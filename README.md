@@ -91,7 +91,9 @@ them.
   [mattpocock/skills](https://github.com/mattpocock/skills)' `grill-me` (MIT).
 - `ui-craft` ports material from [impeccable](https://github.com/pbakaus/impeccable)
   (Apache-2.0), [taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT) and
-  [hallmark](https://github.com/Nutlope/hallmark) (MIT). Their licenses are in
+  [hallmark](https://github.com/Nutlope/hallmark) (MIT), plus rules from
+  [anti-slop](https://github.com/miqdadbadjuber/anti-slop) (MIT) and Google's
+  [demolab gemini-frontend-design](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design) (Apache-2.0). Their licenses are in
   [`skills/ui-craft/licenses/`](skills/ui-craft/licenses/), and the synced
   commits are in [`UPSTREAM.md`](skills/ui-craft/UPSTREAM.md).
 - `seo` is distilled from [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT).

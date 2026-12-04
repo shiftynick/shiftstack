@@ -47,7 +47,9 @@ Write `.design/stamp.css` with at least `/* Hallmark · shape: app screen · gen
 ### 3. Build
 
 - **Shell first.** Write the screen's shell before its content: navigation and where the user is in it, the work areas and what each is for, the data the user reads first and its states, then where the signature move lives.
+- **Build around the screen's one decision.** Name the job and the decision the user makes here, and lead with the data that decides it. The stock dashboard (sidebar, four stat cards, a chart, a table) picked before the job is known is the landing-page template in an app; if the job is "find the failing sync and retry it", the failing syncs are the page and the stat row is a footnote.
 - **The shell is the project's own.** For a new one, a top bar. A sidebar is earned by more than about seven destinations, never reached for by reflex, and collapses to a menu under 60rem. Standard patterns beat invented ones (INT-12): top bar plus side nav, breadcrumbs, tabs, a command palette.
+- **Design the shell, don't leave it at its starter.** Destinations grouped under quiet labels, not one flat list of eight identical rows; the current one marked by weight or shape as well as tint, a marker that survives the collapse to icons; collapse is a button with `aria-expanded`; every icon-only destination keeps its accessible name; on a phone the rail returns as a sheet with a trigger, Escape closes it and focus goes back to the trigger.
 - **Every control is a standard one** the user already knows: buttons, tabs, inputs, selects, filters, tables with sortable headers, navigation that reads as navigation. A screen an engineer couldn't build from standard components is a picture of the tool, not the tool.
 - **Complex widgets** use the project's component library. If it has none, use UI SDK for comboboxes, menus, listboxes, dialogs, tabs and drag and drop: read `node_modules/@ui-sdk/react/docs/llms.txt` (React; other adapters: Vue, Svelte, Solid, Web Components), and `docs/core.md` for custom primitives. It's unstyled; style its parts from the tokens. Native `<dialog>`, `<details>` and `popover` where they suffice (INT-11).
 - **Lint the shell** before filling it: `node <skill-dir>/scripts/lint.mjs <files> --mode app` (add `--url http://localhost:<port>/<route> --render` once the dev server runs).
@@ -74,6 +76,7 @@ These add to `base-rules.md`.
 ### Layout and density
 
 - **Density is a feature.** Tables with many rows, panels with many labels, dense information when the user needs it. Tables before cards.
+- **Columns come from the decision,** not the table component: the field that decides the user's next move sits early, never the stock Name, Status, Date, Actions. A row menu holds only actions that exist (INT-14).
 - Controls 32–40px on fine pointers, with 44px hit targets on touch (INT-4, INT-5).
 - Responsive behaviour is structural: collapse the sidebar, make the table responsive (scroll inside its container with a sticky first column, or reflow to rows), change column counts at breakpoints. Not fluid type.
 - One container recipe, one button shape, one form-control vocabulary, one icon style across every screen. If "Save" looks different in two places, one is wrong.
@@ -97,7 +100,7 @@ Every region that loads data has four states: **loading** (a skeleton in the sha
 
 ### Figures
 
-A stat is a figure and its label in tabular numerals. No icon tile, gradient or trend arrow nobody measured (HON-1). A headline number that moves over time shows its recent history, with the onset marked when something changed. Sample data in a new build is realistic (plausible names, values and units) and listed as sample in the handoff (HON-3).
+A stat is a figure and its label in tabular numerals. No icon tile, gradient or trend arrow nobody measured (HON-1). A delta names its comparison period beside it ("+12% vs last week"), or isn't shown. A chart's title is the question it answers, with its unit and window ("Failed syncs per hour, last 24 h"); a chart titled Overview or Performance has no job yet, and a sentence may answer it better. A headline number that moves over time shows its recent history, with the onset marked when something changed. Sample data in a new build is realistic (plausible names, values and units) and listed as sample in the handoff (HON-3).
 
 ### Copy
 

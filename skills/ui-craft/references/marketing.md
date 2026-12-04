@@ -135,6 +135,8 @@ These add to `base-rules.md`. Same tiers and columns.
 | MKT-12 | Reflex | J | Words on a photograph outside the hero and one closing band, or over a scrim or gradient, or on a place page. | A calm, dark, empty crop, or a solid box. |
 | MKT-13 | Reflex | J | Effects (WebGL, shaders, scenes, CSS art grounds) on a product, service or place page, or on any page whose direction didn't ask for them. | Photographs, flat grounds, type. |
 | MKT-14 | Reflex | J | FAQs hidden behind an accordion. | Open in full. |
+| MKT-15 | Reflex | J | A content-first page behind a marketing hero: a blog or news front, a directory or search index, a CV, whose first screen is a banner instead of the stories, the entries or the CV itself. | Open on the content: a masthead with the lead items, the index with its search, the document. |
+| MKT-16 | Reflex | J | The borrowed look: with the product's name covered, the page reads as Linear, Vercel, Stripe, Notion or Apple's site, and the brief didn't ask for it. | Take the reference's discipline, not its look; move the palette, type or composition until it reads as this product. |
 
 ## Component scope
 

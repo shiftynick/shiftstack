@@ -34,7 +34,7 @@ A reason is about this page and shares a word with it; a reason under 24 charact
 
 | ID | Tier | Check | Mode | Rule | Fix |
 |---|---|---|---|---|---|
-| ★HON-1 | Floor H | M/J | both | No invented metric, testimonial, quote, customer logo, review, rating or case-study count. | The user's real figure, an empty slot named in the handoff, or nothing. |
+| ★HON-1 | Floor H | M/J | both | No invented metric, testimonial, quote, customer logo, review, rating or case-study count. No certification, compliance or security claim (SOC 2, ISO 27001, HIPAA, "bank-grade encryption"), uptime or speed figure ("99.9% uptime", "3x faster"), award or press mention the user didn't give. | The user's real figure, an empty slot named in the handoff, or nothing. |
 | ★HON-2 | Floor H | M/J | both | No form or control that reports success ("Sent", "You're on the list", "Saved") without a real request behind it. No `action="#"`, empty action, or submit a script swallows. | An empty `data-endpoint`, no success state until it's wired, and the handoff names the endpoint. Unwired forms say so: "This form is not connected yet." |
 | HON-3 | Floor H | J | both | Sample data is allowed, claims are not. Product UI may show authored sample data at full fidelity (names, rows, values) when labelled sample in the handoff. Never a sample figure presented as a fact about the business. | Keep samples inside product UI; move any figure that reads as a claim into a slot. |
 | HON-4 | Floor H | M | both | Assumed operational facts (opening hours, prices on a venue page) carry `data-assumed` and are listed in the handoff. Nothing derived from them, such as an "Open now" line, is shown. | Mark it, list it. |
@@ -55,15 +55,16 @@ A reason is about this page and shares a word with it; a reason under 24 charact
 | COL-7 | Reflex | M/J | both | Glow and wash: aurora or mesh blobs behind text, floating blurred orbs, a coloured radial spotlight, a coloured zero-offset glow shadow. | Solid or grained surface. Depth from lightness steps and shadows with offset and blur. |
 | COL-8 | Reflex | J | Mkt | On a brief that leaves the look free, landing in a known generated cluster: cream paper + high-contrast serif + terracotta accent; near-black + one neon accent + glowing edges; editorial hairlines + italic serif + small tracked mono; flat saturated ink + black boxes + hard offset shadows. | Move one axis, accent first. |
 | COL-9 | Reflex | J | both | Light or dark is picked from the use scene (who, where, what ambient light), never from the category ("it's a dev tool, so dark"). | State the scene in the design record. |
-| COL-10 | Reflex | M | both | Glass and blur as decoration, or a hard offset shadow (`4px 4px 0`) outside a look that is actually neobrutalist. | Remove it, or make it the look on purpose. |
+| COL-10 | Reflex | M | both | Glass and blur as decoration, or a hard offset shadow (`4px 4px 0`) outside a look that is actually neobrutalist, or the same large soft shadow on every card and panel so the whole page floats. | Remove it, or make it the look on purpose. Shadow marks the one or two surfaces that sit above the page. |
 | COL-11 | Floor T | M | both | A coloured bar down one side of a box (one-sided border, inset shadow, pseudo-element), any colour or state. | Full border, a tint, or a leading icon or label. |
 | COL-12 | Reflex | M | both | Gradient text in any hue (`background-clip: text`). Guard: a single-hue ramp, both stops tokens, contrast passing. | Solid ink; emphasis from weight or size. |
+| COL-13 | Floor H | M/R | both | A shipped mode that breaks. When the page ships a theme toggle or a `prefers-color-scheme` block, a token left undefined in one mode, a component unstyled in it, or a contrast pair that passes in one mode and fails in the other. | Re-derive every token per mode (`dark-mode.md`) and check the pairs in each mode numerically; the render tier sees only the default. |
 
 ## 4. Type
 
 | ID | Tier | Check | Mode | Rule | Fix |
 |---|---|---|---|---|---|
-| TYP-1 | Reflex | M | Mkt | An overused face as the display voice: Inter, Roboto, Open Sans, Poppins, Lato, a system face, Fraunces, Playfair Display, Cormorant, Lora, Crimson, Newsreader, Syne, Space Grotesk, Space Mono, IBM Plex, DM Sans, DM Serif, Outfit, Plus Jakarta Sans, Instrument Sans. A subject association is not a reason. | A face from the theme, or one with a point of view. |
+| TYP-1 | Reflex | M | Mkt | An overused face as the display voice: Inter, Roboto, Open Sans, Poppins, Lato, a system face, Fraunces, Playfair Display, Cormorant, Lora, Crimson, Newsreader, Syne, Space Grotesk, Space Mono, Geist, IBM Plex, DM Sans, DM Serif, Outfit, Plus Jakarta Sans, Instrument Sans. A subject association is not a reason. | A face from the theme, or one with a point of view. |
 | TYP-2 | Reflex | M | both | Font family count. **Mkt:** at most three (display, body, one outlier with one role). **App:** at most two; one well-tuned sans is often right, and system stacks are fine. | Cut a family. |
 | ★TYP-3 | Floor T | M | both | One italic word inside an otherwise roman heading. | A line break, or the whole heading one way. |
 | TYP-4 | Reflex | M/J | both | The accented word: one word in a heading set apart by colour, weight, highlight or underline. | The heading one weight, one style, one colour. |
@@ -94,6 +95,7 @@ A reason is about this page and shares a word with it; a reason under 24 charact
 | LAY-11 | Floor T | M/R | Mkt | The container has no cap: at 1920 the measure or the grid grows, or the gutters fall under 120px. | Cap at 1360–1520 and centre; hold the column count. |
 | LAY-12 | Reflex | R | App | Overlays (dropdowns, popovers, menus) clipped by an `overflow: hidden` or `auto` ancestor. | `<dialog>`, the popover API, `position: fixed`, or a portal. |
 | LAY-13 | Finish | R | both | Page invariants: more than one primary button style, container width, column gap below the hero, or radius per nesting level; a flex row of unequal heights without alignment; one item alone on a grid's last row. | Unify. |
+| LAY-14 | Reflex | R/J | both | Chrome that covers content: a fixed bottom bar with no space reserved under the page's last item; a transparent fixed header with no surface once content scrolls under it; on a phone, a focused field hidden by the on-screen keyboard or a fixed bar. | `padding-bottom` of the bar's height plus `env(safe-area-inset-bottom)`; a header surface once scrolled; `scroll-margin` on fields so focus brings them into view. |
 
 ## 6. Motion
 
@@ -103,7 +105,7 @@ A reason is about this page and shares a word with it; a reason under 24 charact
 | ★MOT-2 | Floor H | M | both | A keyframe animation or transform transition without a `prefers-reduced-motion: reduce` fallback (Tailwind: `motion-safe:` / `motion-reduce:`). | Add it. |
 | ★MOT-3 | Floor H | M/R | both | Content hidden at rest: a reveal class sets `opacity: 0` or `visibility: hidden` and depends on JavaScript to show it. | Visible by default. Hide only under a `.js` class, or animate from visible with `@starting-style`. |
 | MOT-4 | Floor H | M | both | Auto-rotating or moving content with no pause on hover and focus; anything moving past 5 seconds without a visible pause control. | Add both. |
-| MOT-5 | Floor H | M | both | A video autoplaying without `muted`; `loading="lazy"` on the largest above-the-fold image. | `autoplay muted loop playsinline`; `fetchpriority="high"`. |
+| MOT-5 | Floor H | M | both | A video autoplaying without `muted`; `loading="lazy"` on the largest above-the-fold image, or that image set as a CSS background or injected by script. | `autoplay muted loop playsinline`; the hero image an `<img>` in the markup with `fetchpriority="high"`. |
 | MOT-6 | Reflex | M | both | Transitioning `margin` or `padding`. | `transform`. |
 | MOT-7 | Reflex | M | both | Bounce or overshoot easing on UI state. | Exponential ease-out. |
 | MOT-8 | Reflex | M/J | both | Motion property palette. UI state changes move `transform` and `opacity` (and colour). The one authored moment (MOT-10) may also use `filter`, `clip-path` and `mask` if it stays smooth. | Keep to the palette. |
@@ -120,7 +122,7 @@ A reason is about this page and shares a word with it; a reason under 24 charact
 | INT-2 | Reflex | M | both | Missing states. Every control has default, hover, focus, active and disabled; anything async has loading; inputs have error. App adds selected, and empty for every list and table. | Build them all. |
 | INT-3 | Floor H | M | both | Input states that break: border width shifting between states, a focus ring built from `border`, an input taller or shorter than the button beside it, disabled shown by opacity alone. | Constant border; `outline` for focus; shared height; disabled shown three ways (opacity, `cursor: not-allowed`, the native attribute). |
 | INT-4 | Reflex | M | both | Control height. **Mkt:** 44–52px. **App:** 32–40px on fine pointers. | Use the mode's number. |
-| INT-5 | Floor H | R | both | A tap target under 44 × 44px on coarse pointers, outside running text. | Pad it, or expand the hit area with a pseudo-element under `@media (pointer: coarse)`. |
+| INT-5 | Floor H | R | both | A tap target under 44 × 44px on coarse pointers, outside running text, or two targets with less than 8px between their hit areas. | Pad it, or expand the hit area with a pseudo-element under `@media (pointer: coarse)`; space neighbours apart. |
 | INT-6 | Floor H | M | both | Tooltip focus delay equal to the hover delay. | Hover 800–1000ms, focus 0. |
 | INT-7 | Floor H | M/R | both | A button label or primary nav link wrapping at any width 320–1920. | Shorten it; `white-space: nowrap`. |
 | INT-8 | Reflex | J | both | A modal for a task that needs neither interruption nor protected focus. | Inline or progressive disclosure. |
@@ -129,6 +131,10 @@ A reason is about this page and shares a word with it; a reason under 24 charact
 | INT-11 | Reflex | J | both | A hand-rolled complex widget (combobox, menu, listbox, dialog, tabs, drag and drop) with incomplete keyboard and ARIA behaviour. | The project's existing library (Radix, React Aria, shadcn, Headless UI) if it has one. Otherwise UI SDK: read `node_modules/@ui-sdk/react/docs/llms.txt`. Native elements (`<dialog>`, `<details>`, `popover`) where they suffice. |
 | INT-12 | Reflex | J | App | Invented affordances for standard tasks: custom scrollbars that change behaviour, non-standard form controls, navigation the user has to learn. | Standard patterns: side rail or top bar, breadcrumbs, tabs, command palette. |
 | INT-13 | Floor H | M | both | CSS-only radio tabs positioned `absolute; top: 0` with no script guard, so the page jumps on every click. | Radios in flow at zero size, or a handler with `preventScroll`. |
+| INT-14 | Floor H | M/J | both | A dead control: a button with no handler and no form, a link to `#`, an empty `href` or `javascript:void(0)`, an in-page anchor whose target id doesn't exist, a nav item for a page or section that isn't built, a dropdown or menu that doesn't open. | Wire it, point it at something that exists, or remove it. An unbuilt destination is left out, or labelled "Coming soon" when the brief says it is coming. |
+| INT-15 | Reflex | J | both | A choice between options (billing period, size, mode, filter) drawn as a row of separate bordered buttons. | A segmented control, radios, tabs, a switch or a `<select>`. |
+| INT-16 | Reflex | M | both | An enabled control without `cursor: pointer` (`button`, `a[href]`, `summary`, `select`, a `label` for a checkbox or radio, a custom `role="button"`, `"tab"` or `"switch"`), or a disabled one without `cursor: not-allowed`. Common after a CSS reset. | Set both once in the base layer, never per component; never on something that does nothing. |
+| INT-17 | Reflex | J | both | A phone menu toggle that is an icon alone, with every destination behind it. | The word "Menu" beside the icon, or the one or two primary destinations left in the bar. |
 
 ## 8. Forms
 
@@ -149,7 +155,7 @@ A reason is about this page and shares a word with it; a reason under 24 charact
 | AST-2 | Reflex | M | both | Two icon libraries on one page. Full-colour brand logos are allowed only for real third-party products the client actually uses, in their own colours, never redrawn. | One library. |
 | AST-3 | Finish | M | both | An icon inside a coloured circle or tile as decoration. | Inline icon. |
 | AST-4 | Floor H | M | both | A decorative `<svg>`, `<canvas>` or CSS-art element without `aria-hidden="true"`; a content image without `alt`; an icon-only button without an accessible name. | Hide it or name it. |
-| AST-5 | Floor H | M/R | both | A broken image: no source, or one that doesn't load. A paid stock photo. | The real file, or a library photo. |
+| AST-5 | Floor H | M/R | both | A broken image: no source, or one that doesn't load. A source on a machine-local path (`file://`, `/Users/…`, `/home/…`, `C:\…`) that loads only on the build machine, or a remote URL guessed rather than known. A paid stock photo. | The real file in the project on a relative path, or a library photo. |
 | AST-6 | Floor H | M | both | A library or stand-in photo with no credit on the page. | One credits line in the footer. Never a caption under the image. |
 | ★AST-7 | Floor T | M | both | A hand-drawn browser bar (traffic lights, URL pill) or OS title bar. | A real screenshot in a `<figure>`, or no chrome. |
 | AST-8 | Reflex | M | both | More than one device frame (phone, laptop, terminal, editor) on a page, or a frame with fake content. | One frame, real content inside. |
@@ -157,17 +163,23 @@ A reason is about this page and shares a word with it; a reason under 24 charact
 | AST-10 | Reflex | R | both | An empty picture: a slot or gradient block of 300 × 200px or more showing only a wash. More than five empty slots on a page, or four in a row. | A library photo or the product in the slot; set the rest in type. |
 | AST-11 | Reflex | J | both | Imitation material: styled-div "product UI" outside a labelled slot, a many-vertex `clip-path` faking a photo's edge, CSS bevels faking a physical object, a decorative grid or stripe background with nothing under it. Sparklines, progress rings and soft rounded rectangles standing in for content. | The product built in a slot, a real asset, or nothing. |
 | AST-12 | Reflex | J | both | A caption that restates or apologises for a picture. Real `<figcaption>` on data or figures is fine. | Delete it. |
+| AST-13 | Reflex | M | both | An `<img>`, `<video>` or `<iframe>` without `width` and `height` or an `aspect-ratio`; an embed, banner or ad slot that loads late with no space reserved, so the page jumps. | Intrinsic size on every media element; reserve the box; overlay a late banner rather than insert it above content. |
+| AST-14 | Reflex | M/J | Mkt | Generic AI glyphs as feature icons: sparkles, a magic wand, a lightning bolt, a robot, a brain, a gem, a rocket, an orb. | An icon for what the feature does, or none; the feature's title does the work. |
 
 ## 10. Access and document
 
 | ID | Tier | Check | Mode | Rule | Fix |
 |---|---|---|---|---|---|
-| ★ACC-1 | Floor H | M/R | both | Text, icons, focus rings or field edges under contrast: body text 4.5:1 (or APCA Lc 60); large text, icons, rings and field edges 3:1 (Lc 45). | Fix the pair. |
+| ★ACC-1 | Floor H | M/R | both | Text, icons, focus rings, field edges or adjacent chart segments under contrast: body text 4.5:1 (or APCA Lc 60); large text, icons, rings, field edges and segments 3:1 (Lc 45). Text over a photograph or gradient fails at its worst spot, not its average. | Fix the pair. Compute the ratio; never pass a grey pair by eye. Over an image, a solid box or a calmer crop under the text. |
 | ACC-2 | Floor H | M/R | both | Button text too close to its fill; a dark panel that doesn't swap its text colour; grey text on a coloured surface. | Paired ink tokens (`--color-accent-ink`); secondary text tinted from the surface's hue. |
-| ACC-3 | Floor H | M | both | `tabindex` above 0. | Reading order is tab order. |
+| ACC-3 | Floor H | M | both | `tabindex` above 0, or a visual order that differs from the DOM order (`order`, grid placement, `row-reverse`) so focus jumps around the screen. | Reading order is tab order: reorder the source, not the paint. |
 | ACC-4 | Reflex | M | both | A skipped heading level. | Step down one level at a time. |
-| ACC-5 | Reflex | M | both | A document without `lang`, `<title>` or meta description. Mkt adds `og:*` tags and a skip link as the first focusable element. | Add them. |
+| ACC-5 | Reflex | M | both | A document without `lang`, `<title>` or meta description, without a `<main>` landmark, or with other than one `h1`. Mkt adds `og:*` tags and a skip link as the first focusable element. | Add them. |
 | ACC-6 | Floor H | M | both | A menu toggle without `aria-expanded`. | Add it, flipped by the script. |
+| ACC-7 | Floor H | M | both | Zoom blocked: `user-scalable=no` or a `maximum-scale` in the viewport meta. | `<meta name="viewport" content="width=device-width, initial-scale=1">`. |
+| ACC-8 | Floor H | M/J | both | A fake control: a `div` or `span` with a click handler, an `<a>` without `href` or with `href="#"` used for an action, or ARIA that contradicts the native role (`<a role="button">` with no key handling, `<button role="link">`). | An action is a `<button type="button">`, a navigation is an `<a href>`. A custom control that can't be native gets its role, its state attributes and full keyboard support (INT-11). |
+| ACC-9 | Floor H | J | both | State shown by colour alone: an error that is only a red border, success only green, a selected row or a required field marked only by tint, a status chip with no word. | Pair the colour with text, an icon or a shape; an error is a sentence under its field. |
+| ACC-10 | Reflex | M | both | A synchronous third-party script in `<head>` (analytics, chat, tag manager), so nothing paints until another server answers. | `defer` or `async`, or load it on interaction. |
 
 ## 11. Copy
 
@@ -178,10 +190,11 @@ A reason is about this page and shares a word with it; a reason under 24 charact
 | ★CPY-3 | Floor T | M/J | both | Template punctuation: meta strings joined by middle dots (`A · B · C`), an arrow glued to link or button text (`Learn more →`), decorative status dots before labels. One dot in a byline and a dot that shows live state are fine. | Line breaks, columns, hairlines; a verb as the label. |
 | ★CPY-4 | Floor T | M | both | An eyebrow or kicker: short inert text before a heading that announces it (stacked, beside, pill, ordinal, category tag, `TRUSTED BY`). Allowed: `<label>`, `<th>`, `<figcaption>`, a byline or `<time>`, a nav or tab label, a live status chip. | Delete it and let the heading speak. If the heading was figurative, the plain label becomes the heading. |
 | CPY-5 | Reflex | J | both | A stock second action beside the primary (*Learn more*, *Get started*, *Book a demo*). | One action, or a second that does something different. |
-| CPY-6 | Reflex | J | both | Decoration text: rotated vertical labels, scroll cues, a version or BETA pill in the hero, a weather or locale strip, a mono-caps strip under the hero, `01 / 04` counts on tiles, section numbers that carry no sequence. | Delete it. A real fact becomes a caption or a footer line. |
+| CPY-6 | Reflex | J | both | Decoration text: rotated vertical labels, scroll cues, a version or BETA pill in the hero, a weather or locale strip, a mono-caps strip under the hero, `01 / 04` counts on tiles, section numbers that carry no sequence, a decorative chip or badge on a card or image ("New", "AI-powered", "Secure", a category pill) that marks no real state and filters nothing. | Delete it. A real fact becomes a caption or a footer line; metadata is plain type, never a pill. |
 | CPY-7 | Reflex | M/J | both | The echo: one fact repeated in four or more sections, or a section's last line restating its heading. | Say each fact once, where it does work. |
 | CPY-8 | Reflex | J | both | Labels that don't name their action ("OK", "Submit", "Click here"); errors that don't name the problem and the recovery. | Verb and object; problem and fix. |
 | CPY-9 | Finish | M | both | Straight quotes in prose; three dots instead of an ellipsis. | Curly quotes; `…`. |
+| CPY-10 | Finish | M | both | Comment slop in shipped source: banner separators (`// ===== HERO =====`), a comment restating the next line, step narration (`// Step 1:`), empty labels (`// Main logic`), a TODO that names no task, emoji, end markers (`} // end if`), a paragraph around a one-line fact. | One short line that says why, or none. Keep business rules, workarounds, edge cases, security notes and licences, each in a line or two. Change comments only, never the code around them. |
 
 The voice, registers and copy moves for Marketing pages are in `copy.md`.
 
@@ -205,10 +218,10 @@ One pass, budgeted.
 
 1. **Static check** on every changed file: `node <skill-dir>/scripts/lint.mjs <files> --mode mkt|app`. It exits 1 while a `FAIL` or `REFLEX` is open. `--json` gives machine-readable findings.
 2. **Render check:** add `--render` (a file) or `--url http://localhost:<port>/<route>` (a running dev server). It shoots 1280 × 800 (the fold), 1440 × 900 and full page, 1920 × 1080 (the container cap) and 375 (phone), checks overflow down to 320, and writes the screenshots to `.design/shots/` beside the page (or in the working directory for a URL). Never drive a browser by hand for this. If it reports it couldn't run (no Chrome, no `puppeteer-core`), say so in the report; the page isn't verified.
-3. **Judged rules:** walk the `J` rules against the screenshots. Confirm or dismiss every `WARN`.
+3. **Judged rules:** walk the `J` rules against the screenshots. Confirm or dismiss every `WARN`. Read every link and control's target or handler once: each goes somewhere that exists (INT-14).
 4. **One fix batch,** then at most one confirming render. Fix every Floor finding; fix or waive every Reflex finding; answer every Finish finding.
 5. **Fresh-context review** once, in a subagent that didn't build the page (`run_in_background: false`). It gets the screenshots, the source paths and the design record, and answers with one word first: `recapture` (screenshots were bad, retake and review again; this doesn't use up the round), `rebuild` (fidelity failed wholesale), `fix` (fix what it names), or `ship`.
-6. **Report** one line: `Floor 0 FAIL · Reflex 2 (1 waived: TYP-4) · Finish 3 answered · review: fix, 4 resolved`. List every waiver, every stand-in, every assumed fact and every slot the user must fill.
+6. **Report** one line: `Floor 0 FAIL · Reflex 2 (1 waived: TYP-4) · Finish 3 answered · review: fix, 4 resolved`. List every waiver, every stand-in, every assumed fact and every slot the user must fill. Never a Lighthouse score or Web Vitals figure you didn't measure; say "not measured".
 
 Check the rendered result. Intentions in the source don't count as passing.
 
@@ -228,3 +241,4 @@ Check the rendered result. Intentions in the source don't count as passing.
 | MOT-1 | `transition-all`; `transition-[width]`, `transition-[height]` |
 | MOT-2 | `animate-*` or `transition-transform` with no `motion-reduce:` / `motion-safe:` counterpart |
 | INT-1 | `outline-none` / `focus:outline-none` with no `focus-visible:ring-*` or `focus-visible:outline-*` |
+| INT-16 | v4 Preflight resets `button` to `cursor: default`: add `cursor: pointer` for enabled controls once in `@layer base`, not `cursor-pointer` on each one |

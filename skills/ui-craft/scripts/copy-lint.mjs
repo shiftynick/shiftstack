@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 /*
-  Adapted from taste-skill (Leonxlnx/taste-skill, MIT, commit f6b7657). Modified for ui-craft.
+  Adapted from taste-skill (Leonxlnx/taste-skill, MIT, commit f6b7657). Modified for ui-craft. Some phrase lists and
+  the dead-link check come from anti-slop (miqdadbadjuber/anti-slop, MIT, commit 80ff9f6).
 
   copy-lint.mjs: counts the countable tells of model-written interface copy. Node 18+, no packages, no browser.
   The rules are in references/copy/tells.md and base-rules.md sections 2 (HON) and 11 (CPY). Ids are base-rule ids
-  where a base rule covers the check (CPY-1, CPY-2, CPY-3, CPY-4, CPY-5, CPY-8, HON-1), else a copy-* id.
+  where a base rule covers the check (CPY-1, CPY-2, CPY-3, CPY-4, CPY-5, CPY-8, HON-1, INT-14), else a copy-* id.
+  INT-14 reads the markup, not the copy: a link to "#", an empty href, javascript:, or (in .html only) an in-page
+  anchor whose id is not in the same file.
 
   Usage:
     node <skill-dir>/scripts/copy-lint.mjs <file | folder> [more files] [--kind <kind>] [--json] [--year <yyyy>]
@@ -468,11 +471,20 @@ const STOCK = [/in today'?s (fast-paced|digital|modern|ever-changing|busy|landsc
   /\b(it'?s|this is|we'?re|we are) not just (a|an|another)\b/i, /\bnot only\b[^.!?]{1,60}\bbut also\b/i, /\bhere'?s the thing\b/i, /\blet that sink in\b/i, /\blet'?s dive in\b/i,
   /\bit'?s (important|worth) (to note|noting)\b/i, /\b(in|with) just a few clicks\b/i, /\bwe'?ve got you covered\b/i, /\bthe possibilities are endless\b/i, /\bat your fingertips\b/i, /\b[a-z]+ made (simple|easy)\b/i,
   // base-rules CPY-1 filler openers
-  /\bbuilt for the modern\b/i, /\bfor the modern (team|workplace|business|era|web|world)\b/i];
+  /\bbuilt for the modern\b/i, /\bfor the modern (team|workplace|business|era|web|world)\b/i,
+  // from anti-slop (antislop-copywriting): reader address, escalation, summary and send-off lines, stage directions
+  /\byou might be wondering\b/i, /\bwe'?ve all been there\b/i, /\bsound familiar\?/i, /\bif you'?re like most (people|teams|founders|businesses|of us)\b/i,
+  /\bbut that'?s not all\b/i, /\band that'?s (just|only) the beginning\b/i, /\band it gets better\b/i,
+  /\b(in summary|in conclusion|all in all|at the end of the day),/i, /\bthe future (looks|is looking) bright\b/i, /\bexciting times (lie |are )?ahead\b/i,
+  /\bread that again\b/i, /\bthe (takeaway|message) is (simple|clear)\b/i, /\bhere'?s the bottom line\b/i, /\bpicture this\b/i,
+  /\band everything in between\b/i, /\bno one-size-fits-all\b/i];
 // CPY-1 placeholder names: a tell anywhere, product UI included
 const PLACEHOLDER = [/\bJane Doe\b/, /\bJohn (Doe|Smith)\b/, /\bAcme\b/, /\bNexus\b/];
 const RESIDUE = [/lorem ipsum/i, /\[(your |company |brand |business )?(company|brand|business|product) name\]/i, /\bcertainly!/i, /\bi hope this helps\b/i, /\bas an ai\b/i, /\[insert\b/i, /\[NEED\b[^\]]*\]?/i,
-  /\{\{\s*[\w.]+\s*\}\}/, /\bgreat question!/i];
+  /\{\{\s*[\w.]+\s*\}\}/, /\bgreat question!/i,
+  // chatbot openers and closers, knowledge-cutoff caveats (anti-slop)
+  /\bi'?d be happy to help\b/i, /\blet me know if you (have any questions|need anything|'?d like)\b/i, /\bwould you like me to\b/i,
+  /\bas of my (last|latest) (update|training)\b/i, /\bmy knowledge cut-?off\b/i, /\bi (don'?t|do not) have access to real-time\b/i];
 // markdown that leaked into a rendered page (a .md draft keeps its own); "** 4242" on a card mask is not bold
 const MARKDOWN = [/\*\*(?=[^\s*])[^*\n]{1,60}(?<=[^\s*])\*\*/, /(^|\s)#{2,3} [A-Z]/];
 const VIRTUE = ['honest', 'honestly', 'calm', 'calmly', 'quiet', 'quietly', 'actually', 'genuine', 'genuinely', 'truly', 'simply', 'thoughtful', 'thoughtfully', 'carefully', 'intentional', 'intentionally', 'steady', 'dependable'];
@@ -500,7 +512,18 @@ const STOCK_CTA = {
 };
 const NUM = '(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\\d+)';
 const PUFF = [/\bserves as\b/i, /\bstands as\b/i, /\bpivotal\b/i, /\bcrucial\b/i, /\bplays an? (key|vital|crucial|pivotal|central) role\b/i, /\bin the heart of\b/i, /\bwhere [a-z]+(?: [a-z]+)? meets [a-z]+/i, /\bas seen in\b/i, /\bthe world of\b/i];
-const REVEAL = [/\b(the result|the best part|the catch|the secret|the difference|the twist|the answer)\?\s/i, /\bwhy does (this|it) matter\?/i, /\b(one|a single) (thing|change|idea|question|rule)[^.:!?\n]{0,30}: /i, /\b(this section|below,? (we|you'?ll)|here are \d+ reasons|we'?ve added)\b/i];
+const REVEAL = [/\b(the result|the best part|the catch|the secret|the difference|the twist|the answer)\?\s/i, /\bwhy does (this|it) matter\?/i, /\b(one|a single) (thing|change|idea|question|rule)[^.:!?\n]{0,30}: /i, /\b(this section|below,? (we|you'?ll)|here are \d+ reasons|we'?ve added)\b/i,
+  /\b(spoiler|plot twist|the kicker):/i, /\bso what does (this|that) mean( for you)?\?/i, /\bhow does it work\? (simple|easy)\b/i, /\bthe silent killer of\b/i];
+// unsourced authority and staged truths (anti-slop): a claim in a costume
+const AUTHORITY = [/\b(experts|analysts|studies|research|industry (observers|leaders|insiders)) (say|says|show|shows|suggest|suggests|agree|believe|confirm)\b/i,
+  /\bat its core\b/i, /\bwhat really matters\b/i, /\bthe real question is\b/i, /\bthe heart of the matter\b/i, /\bthe truth is\b/i, /\bcontrary to popular belief\b/i,
+  /\b(most|many) (people|teams|companies|founders) (think|believe|assume)\b/i, /\bconventional wisdom (says|holds|tells)\b/i, /\ba new era of\b/i, /\bushering in\b/i];
+// a size standing in for the list the writer doesn't have
+const VAGUE_COUNT = /\b(countless|numerous|a (wide|broad|vast) (range|variety|array) of|a variety of)\b/i;
+// a thing given a mind: the dashboard "understands"
+const AGENCY = /\b(app|dashboard|platform|tool|software|system|product|data|design|algorithm|engine|assistant|inbox|editor)s? (understands|knows|decides|wants|cares|believes|thinks|loves|feels)\b/i;
+// headings named after an essay's shape, not its content
+const TEMPLATE_HEAD = /^(introduction|overview|key takeaways|takeaways|final thoughts|conclusion|wrapping up|in summary|summary|the bottom line)[.:]?$/i;
 // an abbreviation's full stop does not end a sentence or a heading fragment ("Rooms in St. Ives", "Breakfast at No. 7")
 const ABBR = /\b(St|Ste|Dr|Mt|Mr|Mrs|Ms|Co|No|Nos|Nr|Ave|Rd|Ln|Ltd|Inc|Jr|Sr|Ft|Pt|Prof|Rev|Capt|Sgt|Lt|vs|approx|est|incl|excl|dept|tel|fig|vol|ca|cf|e\.g|i\.e|a\.m|p\.m)\./gi;
 const unabbr = (s) => s.replace(ABBR, (m) => m.replace(/\./g, '․'));
@@ -571,7 +594,33 @@ function lint(file) {
   const res = lintRead(R, isHtml);
   const locate = locator(raw);
   for (const f of res.findings) for (const h of f.hits) h.line = locate({ m: h.match, s: h.sentence });
+  if (isHtml) {
+    const dead = deadLinks(raw, /^\.html?$/.test(ext));
+    if (dead.length) {
+      res.findings.push({ sev: 'FAIL', id: 'INT-14', count: dead.length, msg: `${dead.length} dead link${dead.length > 1 ? 's' : ''} (href "#", empty, javascript:, or an in-page anchor with no target)`,
+        fix: 'point it at a page or section that exists, make an action a <button> with its handler (ACC-8), or remove it', hits: dead });
+      res.findings.sort((a, b) => ({ FAIL: 0, WARN: 1, INFO: 2 }[a.sev] - { FAIL: 0, WARN: 1, INFO: 2 }[b.sev]));
+    }
+  }
   return { ...res, file, kind: KIND || null };
+}
+// INT-14: links that go nowhere. In .tsx/.jsx ids may be set at runtime, so only "#", empty and javascript: count there.
+function deadLinks(raw, checkTargets) {
+  const src = raw.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' ')).replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, (m) => m.replace(/[^\n]/g, ' '));
+  const ids = new Set([...src.matchAll(/\s(?:id|name)\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]));
+  const out = [];
+  for (const m of src.matchAll(/<a\b([^>]*)>/gi)) {
+    const href = attrOf(m[1], 'href');
+    if (href == null) continue;
+    const h = href.trim();
+    let bad = h === '' || h === '#' || /^javascript:/i.test(h);
+    if (!bad && checkTargets && /^#[^#]/.test(h) && h !== '#top') {
+      let id = h.slice(1); try { id = decodeURIComponent(id); } catch { /* keep it raw */ }
+      bad = !ids.has(id);
+    }
+    if (bad) { const tag = clip(squash(m[0]), 160); out.push({ match: tag, sentence: tag, line: src.slice(0, m.index).split('\n').length }); }
+  }
+  return out;
 }
 function lintRead(R, isHtml) {
   const body = R.blocks.map((b) => b.text);
@@ -654,6 +703,17 @@ function lintRead(R, isHtml) {
   budget('copy-response-time', phrases(/\b(within|in under) (one|two|three|24|48|\d+) (working |business )?(days?|hours?)\b/), 1, 'response-time promises', 'keep one, only if the brief gives it');
   budget('copy-puffery', PUFF.flatMap((re) => hitsIn(re, visible)), 0, 'puffery and dead metaphors (serves as, pivotal, in the heart of, where X meets Y, as seen in)', 'name the street, the figure or the outlet; plain "is" and "has" read as a person');
   budget('copy-reveal', REVEAL.flatMap((re) => hitsIn(re, visible)), 0, 'staged reveals and process talk ("The result?", "One thing changed: X", "this section")', 'make the point directly; the page never talks about itself');
+  budget('copy-authority', AUTHORITY.flatMap((re) => hitsIn(re, visible)), 0, 'unsourced authority and staged truths (experts say, at its core, the truth is, most people think, a new era of)', 'name the source and the figure, or state the claim plainly as your own');
+  budget('copy-vague-count', hitsIn(VAGUE_COUNT, visible), 1, 'vague quantities (countless, numerous, a wide range of)', 'name the things, or give the count from the brief');
+  budget('copy-agency', hitsIn(AGENCY, visible), 0, 'a product given a mind ("the dashboard understands")', 'say what it does: "opens on the three numbers you check each morning"');
+  budget('copy-template-heading', hText.filter((h) => TEMPLATE_HEAD.test(h.trim())), 0, 'headings named after an essay\'s shape (Overview, Key takeaways, Final thoughts)', 'name what the section holds');
+  // Title Case On Every Word of a heading or card title: three or more words of four letters or more, all capitalised
+  const titleCase = R.headings.filter((h) => !h.footer && h.level >= 2).map((h) => h.text).filter((h) => {
+    const long = h.split(/\s+/).map((w) => w.replace(/[^\p{L}]/gu, '')).filter((w) => w.length >= 4);
+    return long.length >= 3 && long.every((w) => /^\p{Lu}\p{Ll}/u.test(w));
+  });
+  budget('copy-title-case', titleCase, 1, 'headings in Title Case', 'sentence case, unless title case is the client\'s house style (say so in the handoff)');
+  budget('copy-caps', hitsIn(/\b[A-Z]{2,}(?: [A-Z]{2,}){2,}\b/, proseBlocks), 0, 'a run of capitals shouting inside a sentence', 'write the emphasis into the sentence; caps stay for acronyms and the one shouted line a loud voice allows');
   const proofy = hitsIn(/\b\d+(\.\d+)?\s?x (faster|more|better|cheaper|quicker)\b|\b\d[\d,.]*\s?(k|m)?\+ (teams|customers|users|companies|businesses|clients|people|members|creators|developers|happy)\b|\b(9\d|100)% (of )?(customers|clients|users|satisfaction|satisfied)\b/i, visible);
   if (proofy.length) add('WARN', 'HON-1', proofy, `${proofy.length} proof figure${proofy.length > 1 ? 's' : ''} ("3x faster", "10,000+ teams", "98% satisfied")`, 'keep a figure only when the brief gives it, with its unit and source, in a sentence; otherwise an empty slot named in the handoff');
 
@@ -665,7 +725,7 @@ function lintRead(R, isHtml) {
     || (/\p{L}$/u.test(b.slice(Math.max(0, k - 1), k)) && /^\p{L}/u.test(b.slice(k + 1, k + 2))); // an unspaced word range: Monday–Friday, Lisbon–Porto
   const end = dashSrc.flatMap((b) => [...b.matchAll(/–/g)].filter((m) => !isRange(b, m.index)).map((m) => ({ m: '–', s: sentenceAt(b, m.index) })));
   if (end.length) add('FAIL', 'CPY-2', end, `${end.length} en dash${end.length > 1 ? 'es' : ''} outside a range`, 'en dashes only in unspaced ranges (9–5, 10–20 €, Monday–Friday); elsewhere a comma, a colon or a rewrite');
-  const spaced = proseBlocks.flatMap((b) => [...b.matchAll(/[A-Za-z,)] - [A-Za-z(]/g)].map((m) => ({ m: m[0], s: sentenceAt(b, m.index) })));
+  const spaced = proseBlocks.flatMap((b) => [...b.matchAll(/[A-Za-z,)] -{1,2} [A-Za-z(]|[A-Za-z]--[A-Za-z]/g)].map((m) => ({ m: m[0], s: sentenceAt(b, m.index) })));
   if (spaced.length) add('WARN', 'CPY-2', spaced, `${spaced.length} spaced hyphen${spaced.length > 1 ? 's' : ''} used as a dash`, 'the em dash ban is not a hyphen budget: a comma, a colon or a full stop');
   const dots = visible.filter((b) => /\S\s*[·•]\s*[^·•]+[·•]\s*\S/.test(b));
   if (dots.length) add('FAIL', 'CPY-3', dots, 'meta strings joined by middle dots or bullets ("A · B · C")', 'line breaks, columns or hairlines; one dot in a byline is fine');
