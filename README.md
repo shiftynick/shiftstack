@@ -20,7 +20,7 @@ folder works in all three harnesses. Take the ones you want.
 | [`ui-craft`](skills/ui-craft/SKILL.md) | "use ui-craft" | Builds, redesigns, critiques and polishes web UI against a hard quality floor, checked in a real browser. Only runs when named. | Node 18+; Chrome or Chromium for screenshots; `npm install` in `scripts/` |
 | [`t3-hillclimb`](skills/t3-hillclimb/SKILL.md) | "hillclimb" | Improves a candidate in a loop: change it, score it, keep it if it's better, repeat until the bar is met. | T3 Code |
 | [`agent-desktop`](skills/agent-desktop/SKILL.md) | "click in…", "open the app and…" | Drives native Linux desktop apps through the accessibility tree. Written for Omarchy (Hyprland on Wayland). | The [`agent-desktop`](https://www.npmjs.com/package/agent-desktop) CLI |
-| [`deep-research`](skills/deep-research/SKILL.md) | "deep research", "research this" | Writes a research brief, sends parallel workers after separate angles with search budgets, checks claims against primary sources, and writes a cited report with an Unresolved section. | Web search; subagents help |
+| [`deep-dive-research`](skills/deep-dive-research/SKILL.md) | "deep dive research", "research this" | Writes a research brief, sends parallel workers after separate angles with search budgets, checks claims against primary sources, and writes a cited report with an Unresolved section. | Web search; subagents help |
 | [`go-deep`](skills/go-deep/SKILL.md) | "go deep" | Picks the [Horizon Prompts](https://horizonprompts.ai) that fit your project, lets you choose one or many, and runs them in parallel to surface what you can't see, ending in tests, predictions and experiments. | Web access to horizonprompts.ai; subagents help |
 | [`reduce-entropy`](skills/reduce-entropy/SKILL.md) | "reduce entropy" | Long-running autonomous refactor toward one source of truth, one implementation per job and enforced boundaries, in rounds that migrate every caller and delete what they replace. | Git worktrees |
 | [`delete-comments`](skills/delete-comments/SKILL.md) | "delete comments" | Sorts every comment into tautology, excuse, stale or decision; deletes, files issues, writes ADRs, and adds a ratcheting lint rule. | The project's linter; `gh` to file issues |
@@ -97,7 +97,7 @@ them.
   [`skills/ui-craft/licenses/`](skills/ui-craft/licenses/), and the synced
   commits are in [`UPSTREAM.md`](skills/ui-craft/UPSTREAM.md).
 - `seo` is distilled from [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT).
-- `deep-research` adapts the workflow of Google's
+- `deep-dive-research` adapts the workflow of Google's
   [demolab deep-research](https://github.com/google-gemini/demolab/tree/main/skills/deep-research)
   skill (Apache-2.0).
 - `gemini-api-cli` is Google's, from
