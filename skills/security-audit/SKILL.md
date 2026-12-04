@@ -1,14 +1,9 @@
 ---
 name: security-audit
 description: >-
-  Find security vulnerabilities in a codebase and report each one with a
-  concrete exploit scenario, its location and the smallest fix. Two modes.
-  Security questions, focused reviews, threat models and triage of a specific
-  finding get direct guidance. A full audit (reconnaissance, coverage-tracked
-  hunting by parallel agents, adversarial validation, verification by a model
-  from another provider, and a written report) runs only when explicitly asked
-  to audit or pen test a codebase. Triggers: "security audit", "pen test",
-  "is this secure", "threat model", "find vulnerabilities", "security review".
+  Use for security questions, reviews, threat models and finding triage, or
+  when the user asks to audit or pen test a codebase: "security audit", "is
+  this secure", "find vulnerabilities".
 ---
 
 # Security Audit

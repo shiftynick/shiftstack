@@ -1,12 +1,9 @@
 ---
 name: reduce-entropy
 description: >-
-  Long-running, autonomous refactoring that reduces a codebase's architectural
-  entropy: one source of truth per concept, one implementation per job, deep
-  modules, clear boundaries, and rules enforced by types, lints and tests.
-  Works in rounds in an isolated worktree, migrating every caller and
-  deleting what it replaces. Triggers: "reduce entropy", "clean up the
-  architecture", "converge the codebase", "make this codebase agent-ready".
+  Use when the user asks for a long-running architectural cleanup of a
+  codebase: "reduce entropy", "clean up the architecture", "converge the
+  codebase", "make this codebase agent-ready".
 ---
 
 # Reduce Entropy

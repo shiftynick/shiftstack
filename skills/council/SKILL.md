@@ -1,6 +1,7 @@
 ---
 name: council
-description: Trigger this if the user says 'council'.
+description: >-
+  Use when the user says "council".
 ---
 
 # Council

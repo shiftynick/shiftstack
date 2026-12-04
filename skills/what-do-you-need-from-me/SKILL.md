@@ -1,6 +1,10 @@
 ---
 name: what-do-you-need-from-me
-description: Invoke this skill when the user asks you to get everything that is needed from them at this time, for example "what do you need from me", "anything you need from me?", "what is waiting on me", or "get my decisions". Also invoke it whenever you need something from the user before you can continue, such as a decision, an approval, or information only they have. Gathers every open decision and asks them all through the ask tool, with enough context that someone who has been away can answer.
+description: >-
+  Use when the user asks what you need from them ("what do you need from
+  me", "what is waiting on me", "get my decisions"), or whenever you need a
+  decision, approval or information only the user has before you can
+  continue.
 ---
 
 # What do you need from me

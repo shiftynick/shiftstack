@@ -1,11 +1,9 @@
 ---
 name: the-fool
 description: >-
-  Stress-test an idea, plan, product bet or decision before work starts. Two
-  modes. "Grill me" runs a one-question-at-a-time interview that pins down the
-  decisions that would change the result. "The fool", "devil's advocate",
-  "pre-mortem", "challenge this" or "stress test this" runs a skeptic's
-  critique that ends in Proceed, Revise or Abandon. Not for reviewing code.
+  Use to stress-test an idea, plan or decision before work starts: "grill
+  me", "the fool", "devil's advocate", "pre-mortem", "challenge this",
+  "stress test this". Not for reviewing code.
 ---
 
 # The Fool

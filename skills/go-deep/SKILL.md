@@ -1,13 +1,8 @@
 ---
 name: go-deep
 description: >-
-  Run Horizon Prompts (horizonprompts.ai) against the current project, or
-  against the user's work, life or field: prompts that surface what you can't
-  see yourself and end in something checkable, such as a test, a dated
-  prediction, a deletion or an experiment. Picks the prompts that fit, lets
-  the user choose one or many, and runs them in parallel as subagents.
-  Triggers: "go deep", "go-deep", "horizon prompts", "what can't I see",
-  "find my blind spots".
+  Use when the user says "go deep", asks for Horizon Prompts, or wants to
+  find the blind spots in their project, work or thinking.
 ---
 
 # Go Deep

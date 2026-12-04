@@ -1,12 +1,9 @@
 ---
 name: agent-desktop
-description: >
-  Operate desktop GUI apps on this Linux machine (Omarchy, Hyprland, Wayland) through the
-  AT-SPI accessibility tree with the agent-desktop CLI: read what an app shows, click
-  buttons, fill fields, pick menu items, launch apps, list windows, read notifications.
-  Use when a task needs a native desktop app rather than a shell command, a web page or
-  an iOS/Android device. Triggers: "click in", "open the app and", "what does the window
-  show", desktop automation, computer use, GUI automation, agent-desktop.
+description: >-
+  Use when a task needs a native desktop app on Linux rather than a shell
+  command, web page or phone: "click in…", "open the app and…", "what does
+  the window show", computer use.
 ---
 
 # agent-desktop on this machine

@@ -1,6 +1,7 @@
 ---
 name: t3-hillclimb
-description: Run when asked for a hillclimb.
+description: >-
+  Use when the user asks for a hillclimb.
 ---
 
 # T3 Hillclimb

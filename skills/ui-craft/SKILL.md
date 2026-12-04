@@ -1,6 +1,9 @@
 ---
 name: ui-craft
-description: "Use only when the user asks for ui-craft by name, such as \"use ui-craft\", \"with ui-craft\" or /ui-craft. Do not use it for other frontend or UI work, however design-related, unless the user names it. When named, it builds, redesigns, critiques, audits or polishes web UI in Marketing mode (landing pages, sites, pricing, portfolios) or App mode (app screens, dashboards, settings, tools, docs)."
+description: >-
+  Use only when the user names ui-craft for web UI work ("use ui-craft",
+  "with ui-craft", /ui-craft). Never for other frontend or design work
+  unless it is named.
 argument-hint: "[<prompt> | <command> <target>] where command is critique, audit, polish, harden, bolder, quieter, distill, typeset, colorize, animate, onboard, layout, clarify, adapt, optimize, delight"
 ---
 

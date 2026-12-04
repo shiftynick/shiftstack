@@ -1,11 +1,7 @@
 ---
 name: delete-comments
 description: >-
-  Audit every code comment in a codebase or one part of it, delete the ones
-  that don't earn their place, turn hacks the comments excuse into issues,
-  move real decisions into ADRs, and add a lint rule that ratchets comments
-  down from here. Triggers: "delete comments", "clean up comments", "comment
-  audit", "ban comments".
+  Use when the user asks to delete, clean up, audit or ban code comments.
 ---
 
 # Delete Comments

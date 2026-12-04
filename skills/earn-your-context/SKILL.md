@@ -1,12 +1,9 @@
 ---
 name: earn-your-context
 description: >-
-  Audit the agent-facing prose in a repo (AGENTS.md, CLAUDE.md, skills, rules,
-  architecture and spec docs), turn every rule a machine can check into code,
-  types, lints or tests, delete the rest that doesn't pay for itself, and
-  prove what remains earns its place with a blinded ablation eval. Triggers:
-  "earn your context", "audit our agent docs", "prune AGENTS.md", "which
-  skills actually help".
+  Use when the user asks to audit, prune or prove the worth of agent-facing
+  docs and skills: "earn your context", "prune AGENTS.md", "which skills
+  actually help".
 ---
 
 # Earn Your Context

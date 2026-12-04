@@ -1,13 +1,9 @@
 ---
 name: deep-dive-research
 description: >-
-  Research a complex topic in depth by sending parallel research workers after
-  separate angles, checking claims against primary sources, and writing a
-  cited report. Use for broad surveys, market or landscape scans, literature
-  reviews, due diligence, multi-angle investigations and exhaustive
-  comparisons. Triggers: "deep-dive-research", "deep dive research", "research this",
-  "comprehensive report", "literature review", "due diligence". Not for a
-  quick factual lookup.
+  Use when the user wants in-depth, multi-source research ending in a cited
+  report: "deep dive research", "research this", a literature review,
+  landscape scan or due diligence. Not for a quick factual lookup.
 ---
 
 # Deep Research

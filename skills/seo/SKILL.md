@@ -1,14 +1,9 @@
 ---
 name: seo
 description: >-
-  Audit a website or a single page for search and AI visibility, then fix what
-  it finds. Covers AI search visibility (being cited in AI Overviews,
-  ChatGPT, Perplexity and Claude answers), agent readiness (AI crawler rules,
-  llms.txt, structured data, machine-readable and agent-usable pages,
-  WebMCP) and a lean technical and on-page SEO checklist. Works on a live URL
-  or on a site's source code in the repo, where it can apply the fixes. Use
-  for "SEO", "audit my site for search", "AI search visibility", "GEO",
-  "AEO", "llms.txt", "schema markup", "is my site agent-ready".
+  Use when the user asks about a site's SEO, AI search visibility (GEO,
+  AEO), llms.txt, schema markup or agent readiness, from a live URL or the
+  site's source.
 ---
 
 # SEO
