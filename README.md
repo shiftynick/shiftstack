@@ -26,6 +26,7 @@ folder works in all three harnesses. Take the ones you want.
 | [`delete-comments`](skills/delete-comments/SKILL.md) | "delete comments" | Sorts every comment into tautology, excuse, stale or decision; deletes, files issues, writes ADRs, and adds a ratcheting lint rule. | The project's linter; `gh` to file issues |
 | [`earn-your-context`](skills/earn-your-context/SKILL.md) | "earn your context" | Turns agent-facing prose into lints, types and tests, then runs a blinded ablation eval to prove which instructions and skills still earn their place. | Git worktrees; subagents, ideally on two providers |
 | [`seo`](skills/seo/SKILL.md) | "SEO", "is my site agent-ready" | Audits a live site or its source for AI search visibility, agent readiness (AI crawler rules, llms.txt, structured data) and technical SEO, ranks findings, and applies fixes in the repo. | Nothing; web fetch or a browser for live sites |
+| [`pixelcore`](skills/pixelcore/SKILL.md) | "pixel art", "a 2D game", "a pixel loop" | Makes lit, layered, animated pixel art (games, loops, stills, posters, UI screens, characters) on a bundled WebGL2 engine that computes the light, then captures, records and checks the frames headless. Copied from upstream with a new description. | Node 22+, Chrome or Chromium; `ffmpeg` for MP4 and GIF |
 | [`gemini-api-cli`](skills/gemini-api-cli/SKILL.md) | "use gemini-api" | Google's skill for the `gemini-api` CLI: images, speech, music, video, transcription, file and YouTube analysis, and Gemini's Deep Research agent. Copied unchanged. | The [`gemini-api`](https://github.com/google-gemini/gemini-api-cli) CLI and a `GEMINI_API_KEY` |
 
 These live in their own repos, next to the tools they drive:
@@ -100,6 +101,8 @@ them.
 - `deep-dive-research` adapts the workflow of Google's
   [demolab deep-research](https://github.com/google-gemini/demolab/tree/main/skills/deep-research)
   skill (Apache-2.0).
+- `pixelcore` is [xikhar/pixelcore](https://github.com/xikhar/pixelcore) (MIT),
+  copied unchanged apart from its description.
 - `gemini-api-cli` is Google's, from
   [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) (Apache-2.0).
 - `go-deep` runs [Horizon Prompts](https://horizonprompts.ai), collected by
