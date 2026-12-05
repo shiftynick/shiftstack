@@ -21,8 +21,7 @@ folder works in all three harnesses. Take the ones you want.
 | [`t3-hillclimb`](skills/t3-hillclimb/SKILL.md) | "hillclimb" | Improves a candidate in a loop: change it, score it, keep it if it's better, repeat until the bar is met. | T3 Code |
 | [`agent-desktop`](skills/agent-desktop/SKILL.md) | "click in…", "open the app and…" | Drives native Linux desktop apps through the accessibility tree. Written for Omarchy (Hyprland on Wayland). | The [`agent-desktop`](https://www.npmjs.com/package/agent-desktop) CLI |
 | [`deep-dive-research`](skills/deep-dive-research/SKILL.md) | "deep dive research", "research this" | Writes a research brief, sends parallel workers after separate angles with search budgets, checks claims against primary sources, and writes a cited report with an Unresolved section. | Web search; subagents help |
-| [`reduce-entropy`](skills/reduce-entropy/SKILL.md) | "reduce entropy" | Long-running autonomous refactor toward one source of truth, one implementation per job and enforced boundaries, in rounds that migrate every caller and delete what they replace. | Git worktrees |
-| [`delete-comments`](skills/delete-comments/SKILL.md) | "delete comments" | Sorts every comment into tautology, excuse, stale or decision; deletes, files issues, writes ADRs, and adds a ratcheting lint rule. | The project's linter; `gh` to file issues |
+| [`get-lean`](skills/get-lean/SKILL.md) | "get lean", "too many tests", "dead code", "reduce entropy" | Cuts bloat without changing behaviour: code slop, dead code, tests, dependencies, comments, or a long-running restructure toward one source of truth. Measures first, proves nothing changed, and proposes a guard so the bloat can't grow back. Behaviour changes go to you as a pending list. | Git; the project's own linter and test runner. Mutation testing tools help for tests |
 | [`earn-your-context`](skills/earn-your-context/SKILL.md) | "earn your context" | Turns agent-facing prose into lints, types and tests, then runs a blinded ablation eval to prove which instructions and skills still earn their place. | Git worktrees; subagents, ideally on two providers |
 | [`seo`](skills/seo/SKILL.md) | "SEO", "is my site agent-ready" | Audits a live site or its source for AI search visibility, agent readiness (AI crawler rules, llms.txt, structured data) and technical SEO, ranks findings, and applies fixes in the repo. | Nothing; web fetch or a browser for live sites |
 | [`pixelcore`](skills/pixelcore/SKILL.md) | "pixel art", "a 2D game", "a pixel loop" | Makes lit, layered, animated pixel art (games, loops, stills, posters, UI screens, characters) on a bundled WebGL2 engine that computes the light, then captures, records and checks the frames headless. Copied from upstream with a new description. | Node 22+, Chrome or Chromium; `ffmpeg` for MP4 and GIF |
@@ -106,8 +105,9 @@ them.
   [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) (Apache-2.0).
 - `the-fool`'s blind-spots mode runs [Horizon Prompts](https://horizonprompts.ai), collected by
   Daniel Miessler. The prompts aren't copied here; the skill fetches them.
-- `reduce-entropy`, `delete-comments` and `earn-your-context` turn prompts
-  shared on X into skills: by
+- `get-lean`'s structure and comments targets (formerly `reduce-entropy` and
+  `delete-comments`) and `earn-your-context` turn prompts shared on X into
+  skills: by
   [@khazix0918](https://x.com/khazix0918/status/2126324185626734795),
   [@mattpocockuk](https://x.com/mattpocockuk/status/2123798388227403983) and
   [@poteto](https://x.com/poteto/status/2128595523787431957).
