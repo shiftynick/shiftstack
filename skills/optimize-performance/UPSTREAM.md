@@ -17,3 +17,4 @@ were checked against primary sources on 2026-12-05:
 - Go 1.25 release notes & "Container-aware GOMAXPROCS" (2025-08-20)
 - Node.js docs (`perf_hooks`, undici `fetch` socket/timeout defaults, heap snapshots)
 - Abseil Fast Tip #39 ("Beware microbenchmarks bearing gifts"), Dan Luu ("Some latency measurement pitfalls"), CodSpeed CI variance data (2025-07-30)
+- Animation & motion constraints adapted from `ibelick/skills` (`fixing-motion-performance`, commit `aa3806d`, MIT)

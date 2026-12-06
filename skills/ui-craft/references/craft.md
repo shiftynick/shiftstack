@@ -15,7 +15,8 @@ everything from them:
   hover state and contrast-checked foreground text. No rainbow badges, no
   purple-to-blue or purple-to-pink hero gradients, no gradient headline text.
 - **Typography pairing:** strong contrast between display/headings and body
-  (scale, weight, tight display tracking, comfortable `1.5–1.65` body
+  (scale, weight, tight display tracking, `text-balance` on headings,
+  `tabular-nums` for aligned numbers/prices/tables, comfortable `1.5–1.65` body
   line-height, `60–72ch` measure on prose). Use real Google/system stacks
   appropriate to the domain (editorial serif + crisp sans, geometric grotesk
   + monospace for technical tools, etc.)—avoid bare default system look when
@@ -55,9 +56,11 @@ everything from them:
 
 - **States:** every clickable control has distinct `:hover`, `:active`,
   `:focus-visible` (3:1+ visible ring), and `:disabled` states.
-- **Motion:** animate only `transform` and `opacity` (never `transition: all`
-  or `width`/`height`/`top`/`left`); always honour `prefers-reduced-motion:
-  reduce`, and ensure content is visible even if JS fails or hasn't run.
+- **Motion:** animate only `transform` and `opacity` (never `transition: all`,
+  `width`/`height`/`top`/`left`, inherited CSS variables, or large `blur()`
+  surfaces); pause looping animations when off-screen, always honour
+  `prefers-reduced-motion: reduce`, and ensure content is visible even if JS
+  fails or hasn't run.
 - **Responsive:** fluid layout from `320px` to `1440px+` with zero horizontal
   overflow (fixed at the element level, not hidden with `overflow-x: clip`),
   `min-height: 100svh`/`100dvh` instead of `100vh`, and ≥ 44×44px touch

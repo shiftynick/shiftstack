@@ -39,6 +39,14 @@ defaults. General profiling, SQL and web fundamentals are assumed.
   no-store` block bfcache (use `pagehide`; changing `no-store` is a user
   decision). Speculation Rules `prerender` runs page scripts early—exclude
   logout/state-changing URLs and propose rather than silently enabling.
+- **Animation & motion performance:** never animate inherited CSS custom
+  properties (triggers style/paint recalc on descendants—scope locally or use
+  `@property { inherits: false }`); keep animated `blur()` ≤ 8 px and
+  short/one-shot, never continuous or on large surfaces; prefer CSS Scroll/View
+  Timelines (`animation-timeline: view()`) and `IntersectionObserver` (pause
+  off-screen loops) over `scroll` listeners; apply `will-change` only during an
+  active animation; reserve View Transitions for navigation-level changes, not
+  interruptible high-frequency UI.
 
 ## Databases
 

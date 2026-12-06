@@ -42,8 +42,10 @@ polluting their repository.
   unfocusable controls, unnamed inputs/buttons, touch targets, row heights,
   JS errors).
 - Also inspect interactive JS and semantics the script can't know from static
-  load alone: modal keyboard trapping / `Escape` close, colour-only status
-  indicators, live regions, sorting/filtering bugs, and heading structure.
+  load alone: modal keyboard trapping, `Escape` close and focus restore to the
+  trigger, form errors linked via `aria-describedby` + `aria-invalid`,
+  colour-only status indicators, live regions, sorting/filtering bugs, and
+  heading structure.
 - **Prioritize strictly by impact on the stated users:** blockers for named
   users (screen reader, keyboard, phone/iPad overflow, invisible focus,
   contrast failures) come first. Leave out things that are fine (e.g. an
@@ -62,13 +64,17 @@ polluting their repository.
 - Fix layout hierarchy, spacing rhythm, contrast (≥ 4.5:1 body, ≥ 3:1 large
   text and UI/focus indicators), keyboard reachability, visible `:focus-visible`
   rings, semantic controls (`<button>`, `<a>`, `<details>/<summary>`, native
-  radios/checkboxes, visible `<label>`s), and generic marketing-slop copy
-  (while keeping verbatim quotes and factual claims untouched).
+  radios/checkboxes, visible `<label>`s, form errors linked via
+  `aria-describedby`/`aria-invalid`, never blocking paste in inputs), and
+  generic marketing-slop copy (while keeping verbatim quotes and factual claims
+  untouched).
 - Run `check.mjs` across phone, tablet and desktop widths, **open and visually
   inspect the `/tmp` screenshots**, and fix every issue before finishing.
 
 ### C. Greenfield build or full redesign
-- Read [references/craft.md](references/craft.md) before writing code.
+- Read [references/craft.md](references/craft.md) before writing code. If the
+  user points to an existing `taste/<slug>/` canvas (from `extract-taste`),
+  follow its `:root` values, rules and pieces.
 - Commit to one authentic, domain-appropriate aesthetic direction (intentional
   typography, restrained palette via CSS tokens, clear visual hierarchy,
   disciplined spacing, zero AI-slop clichés).

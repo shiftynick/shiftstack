@@ -18,6 +18,12 @@ folder works in all three harnesses. Take the ones you want.
 | [`council`](skills/council/SKILL.md) | "council" | Gets a review from three models from different providers, scores it, and only loops until they're satisfied when you ask. | Subagents on other providers' models (T3 Code's `delegate_task`, or your harness's equivalent) |
 | [`what-do-you-need-from-me`](skills/what-do-you-need-from-me/SKILL.md) | "what do you need from me" | Gathers every decision waiting on you and asks them all at once, written so you can answer after days away. | An ask tool; notes for Claude Code, Codex and Antigravity are included |
 | [`ui-craft`](skills/ui-craft/SKILL.md) | "use ui-craft" | Builds, polishes and audits web UI, verified in a real headless browser for overflow, WCAG AA contrast, keyboard focus, touch targets and visual craft, without touching the repo with scratch files. Only runs when named. | Node 22+; Chrome or Chromium |
+| [`extract-taste`](skills/extract-taste/SKILL.md) | "extract taste", "build in the style of…" | Turns any visual reference (URL, image, video, PDF, app or object) into a live-code pan-and-zoom canvas in `taste/` with measured palette shares, fonts, type scale, signature moment and interactive elements. | Node 18+; Chrome or Chromium (`ffmpeg` for video) |
+| [`ui-canvas`](skills/ui-canvas/SKILL.md) | "freeform canvas", "component canvas", "variant gallery" | Builds a live pan-and-zoom web canvas either for exploring and comparing UI ideas (source-backed registry with movable items) or for inspecting existing component library variants and states without modifying production components. | Nothing |
+| [`device-frames`](skills/device-frames/SKILL.md) | "put this in a phone frame", "App Store mockup" | Wraps screenshots, recordings, webpages or live UI in accurate phone, foldable, tablet, watch, laptop, monitor or browser hardware frames using measured dimensions. | Nothing; project's vector/browser/video tools |
+| [`photographing-software`](skills/photographing-software/SKILL.md) | "photograph this app", "realistic laptop shot" | Renders photographic 3D images of software on realistic device screens with real room HDRI lighting, physical depth of field and legibility-preserving tone mapping. | WebGL/3D renderer (e.g. three.js) and headless Chrome |
+| [`filming-software`](skills/filming-software/SKILL.md) | "film this website", "3D screen product video" | Makes frame-by-frame MP4 product films of software shot on a realistic screen through a physical camera with moves, hard cuts and cut-frame verification (distinct from `motion-mania`'s motion graphics). | WebGL/3D renderer, headless Chrome and `ffmpeg` |
+| [`session-reels`](skills/session-reels/SKILL.md) | "what did I build this week", "session reel" | Turns past Claude Code sessions into a local swipeable highlight-reel feed with mandatory human privacy review before MP4 export. | Node 22.18+; Chrome and `ffmpeg` for MP4 export |
 | [`optimize-performance`](skills/optimize-performance/SKILL.md) | "make it faster", "slow page", "N+1 queries", "Core Web Vitals" | Profiles the real runtime bottleneck, fixes safe hot-path issues decisively, proves before/after numbers and output equivalence, and leaves contract or UX trade-offs to you. | Nothing; Chrome or Chromium for web traces |
 | [`security-audit`](skills/security-audit/SKILL.md) | "security audit", "is this secure", "find vulnerabilities" | Reviews or fixes trust-boundary vulnerabilities (auth, injection, SSRF, traversal, XSS, secrets, DoS), verifies non-obvious exploits locally, drops false positives and ranks by impact. | Nothing |
 | [`t3-hillclimb`](skills/t3-hillclimb/SKILL.md) | "hillclimb" | Improves a candidate in a loop: change it, score it, keep it if it's better, repeat until the bar is met. | T3 Code |
@@ -95,6 +101,12 @@ them.
   skill (Apache-2.0).
 - `pixelcore` is [xikhar/pixelcore](https://github.com/xikhar/pixelcore) (MIT),
   copied unchanged apart from its description.
+- `extract-taste`, `device-frames`, `photographing-software`, `filming-software`
+  and `session-reels` come from [ibelick/skills](https://github.com/ibelick/skills)
+  (MIT), with updated descriptions and local cross-links; `ui-canvas` merges its
+  `create-canvas` and `component-canvas` skills, and selected motion,
+  accessibility and metadata rules were adapted into `optimize-performance`,
+  `ui-craft` and `seo`.
 - `gemini-api-cli` is Google's, with a new description, from
   [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) (Apache-2.0).
 - `the-fool`'s blind-spots mode runs [Horizon Prompts](https://horizonprompts.ai), collected by

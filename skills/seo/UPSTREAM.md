@@ -33,3 +33,4 @@ effect carry their announced date):
 - Cloudflare managed `robots.txt` / `Content-Signal`: https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/
 - Lighthouse Agentic Browsing: https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring
 - WebMCP API updates: https://developer.chrome.com/docs/ai/webmcp/updates
+- Metadata alignment check adapted from `ibelick/skills` (`fixing-metadata`, commit `aa3806d`, MIT)
