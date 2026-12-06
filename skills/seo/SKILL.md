@@ -80,7 +80,8 @@ Mark anything you could not check as "not checked" and say why. Never report
 an unchecked item as passing. Core Web Vitals and real search performance
 need field data you don't have, so point the user to the manual follow-ups
 instead of guessing: PageSpeed Insights (pagespeed.web.dev), Google Search
-Console, Bing Webmaster Tools, and the Rich Results Test.
+Console (including its Search generative AI setting and Generative AI
+performance report), Bing Webmaster Tools, and the Rich Results Test.
 
 ## Prioritize
 

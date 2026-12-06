@@ -8,11 +8,11 @@ here can force an engine to cite a site; say so when reporting.
 
 | Surface | What it reads | What to check |
 |---|---|---|
-| Google AI Overviews and AI Mode | Google's search index (`Googlebot`) | Normal indexing. The page must be indexed and allowed to show a snippet. |
+| Google AI Overviews and AI Mode | Google's search index (`Googlebot`) | Normal indexing. The page must be indexed and allowed to show a snippet, and the Search Console Search generative AI setting must not be Exclude. |
 | ChatGPT search | OpenAI's search crawler (`OAI-SearchBot`), plus user-triggered fetches (`ChatGPT-User`) | robots.txt and the CDN/WAF let these through. `GPTBot` is training only. |
 | Claude search | `Claude-SearchBot`, plus user-triggered fetches (`Claude-User`) | Same. `ClaudeBot` is training only. |
 | Perplexity | `PerplexityBot`, plus user-triggered fetches (`Perplexity-User`) | Same. |
-| Microsoft Copilot | Bing's index (`Bingbot`) | Indexed in Bing. Bing Webmaster Tools and IndexNow help. |
+| Microsoft Copilot | Bing's index (`Bingbot`) | Indexed in Bing, and no `NOARCHIVE` on pages the owner wants cited. Bing Webmaster Tools and IndexNow help. |
 
 The full crawler table and robots.txt rules are in
 [agent-readiness.md](agent-readiness.md).
@@ -22,12 +22,14 @@ that the same SEO practices apply to AI Overviews and AI Mode and that no
 special files or markup are needed. Its controls are the normal ones:
 `noindex`, `nosnippet`, `data-nosnippet` and `max-snippet` limit what can
 appear. `Google-Extended` does not affect Search or AI Overviews; it only
-controls use for Gemini training and grounding.
+controls training and grounding for Gemini and other products outside
+Search.
 
-Upstream (claude-seo, late 2026) also reports a Search Console setting that
-includes or excludes a site from Google's generative AI features. That is
-newer than this skill's own knowledge; check Search Console before relying
-on it.
+Search Console also has a Search generative AI setting (rolled out to all
+sites by August 31, 2026): Include, Exclude, or Inherit from a parent
+property. Include is the default. Exclude removes the site from AI
+Overviews, AI Mode and Discover's AI features, so ask the owner to confirm
+it when AI visibility matters; you can't see it from outside.
 
 ## Checklist
 
@@ -43,6 +45,10 @@ on it.
 - Key pages are indexed in Google and Bing. A page that isn't indexed won't
   appear in AI Overviews or Copilot.
 - No `nosnippet` or very low `max-snippet` on pages the owner wants cited.
+  For Bing, `NOARCHIVE` keeps a page out of Copilot answers and `NOCACHE`
+  limits it to link, title and snippet. Announced, not yet in effect: Bing
+  replaces both with `ai-training` and `ai-grounding` preferences from
+  February 1, 2027 (see [agent-readiness.md](agent-readiness.md)).
 
 ### 2. Easy to quote correctly
 
@@ -103,9 +109,12 @@ a numeric visibility score without a real measurement tool behind it.
 
 ## Manual follow-ups to suggest
 
-- Search Console: indexing status and the queries pages appear for. Google
-  counts AI Overviews and AI Mode traffic in the normal performance report.
-- Bing Webmaster Tools: Bing indexing, which feeds Copilot.
+- Search Console: indexing status, the queries pages appear for, the
+  Search generative AI setting, and the Generative AI performance report
+  (clicks, impressions and CTR from AI Overviews and AI Mode). A missing
+  report usually means too few AI impressions, or an excluded property.
+- Bing Webmaster Tools: Bing indexing, which feeds Copilot, and the AI
+  Performance report (public preview since February 2026) for citations.
 - Analytics: referrals from `chatgpt.com`, `perplexity.ai`, `claude.ai`,
   `copilot.microsoft.com` and `gemini.google.com`.
 

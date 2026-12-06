@@ -15,7 +15,8 @@ search and user-triggered access on separate lines.
 | Token | Owner | Purpose | Follows robots.txt |
 |---|---|---|---|
 | `Googlebot` | Google | Search, including AI Overviews and AI Mode | Yes |
-| `Google-Extended` | Google | Control token for Gemini training and grounding. Not a crawler; no effect on Search | Yes |
+| `Google-Extended` | Google | Control token for training and grounding in Gemini and other non-Search products. Not a crawler; no effect on Search | Yes |
+| `Google-Agent` | Google | Agents acting on a user's request | Generally no (user-triggered) |
 | `Bingbot` | Microsoft | Bing search, which feeds Copilot | Yes |
 | `OAI-SearchBot` | OpenAI | ChatGPT search results | Yes |
 | `GPTBot` | OpenAI | Model training only | Yes |
@@ -26,6 +27,9 @@ search and user-triggered access on separate lines.
 | `PerplexityBot` | Perplexity | Perplexity search index | Yes |
 | `Perplexity-User` | Perplexity | Fetches a user asked for | Generally no |
 | `Applebot-Extended` | Apple | Opt-out of Apple AI training. Doesn't affect Siri or Spotlight, which follow `Applebot` | Yes |
+| `meta-externalagent` | Meta | Model training and product indexing | Yes |
+| `meta-webindexer` | Meta | Meta AI search and citations | Yes |
+| `meta-externalfetcher` | Meta | Fetches a user asked for | May bypass |
 | `CCBot` | Common Crawl | Open dataset, widely used for training | Yes |
 
 Crawler names and behaviour change. If a finding hinges on one row, check the
@@ -46,8 +50,9 @@ vendor's search results.
   before the rules.
 - robots.txt answering 5xx tells compliant crawlers to stay away from the
   whole site. A 404 means no restrictions.
-- robots.txt is a request, not access control. Some user-triggered agents
-  ignore it. Protect private paths (`/account`, `/checkout`, admin) with
+- robots.txt is a request, not access control. User-triggered fetchers
+  (`ChatGPT-User`, `Perplexity-User`, `Google-Agent`, `meta-externalfetcher`)
+  may ignore it. Protect private paths (`/account`, `/checkout`, admin) with
   authentication.
 - `Disallow` doesn't remove a page from the index; `noindex` does, and only
   if the crawler is allowed to fetch the page and see it.
@@ -66,10 +71,17 @@ the user owns.
 ### Content-Signal (optional, low)
 
 Cloudflare's Content Signals Policy adds a robots.txt line such as
-`Content-Signal: search=yes, ai-input=yes, ai-train=no`. It states a
-preference; no major AI vendor or Google has said they honour it, and the
-IETF work on a shared vocabulary is not finished. If used, put it inside
-every named group, because of the group rule above. Absence is not a finding.
+`Content-Signal: search=yes, ai-input=yes, ai-train=no` (its managed
+robots.txt adds `ai-train=no` by default). It states a preference; no major
+AI vendor or Google has said they honour it. If used, put it inside every
+named group, because of the group rule above. Absence is not a finding.
+
+A separate shared training opt-out, `User-Agent: __usage_ai-training` with
+`Disallow: /`, is an IETF individual draft with no formal standing. Anthropic
+honours it since October 30, 2026, but a robots.txt group naming `ClaudeBot`
+takes precedence. Not yet in effect elsewhere: Microsoft from February 1,
+2027, Google "early 2027", OpenAI "in the coming months". Mention it only
+when the owner wants to opt out of training, alongside the vendor tokens.
 
 ### Template: welcome search and agents, owner's choice on training
 
@@ -128,10 +140,11 @@ by agents. These are reasoned practice; no public study measures the gain.
 
 Quick check: the browser's accessibility tree (DevTools, Accessibility pane)
 should show roles and names for every control. Lighthouse's accessibility
-audit catches most of the same problems. Upstream reports that recent
-Lighthouse versions add an "Agentic Browsing" category; if PageSpeed Insights
-shows it, use its result as a manual follow-up and report it as Lighthouse
-reports it.
+audit catches most of the same problems. Lighthouse also has an
+experimental "Agentic Browsing" category (Chrome 150 or later, as of
+December 2026) that checks WebMCP tools, some accessibility audits, CLS and
+whether `/llms.txt` exists, and reports a pass ratio, not a 0-100 score.
+Use it as a manual follow-up and report it as Lighthouse reports it.
 
 ## 4. llms.txt (optional, low)
 
@@ -186,15 +199,16 @@ mainly for docs sites; keep the Markdown equivalent to the HTML.
 
 WebMCP lets a page register tools (name, description, input schema, handler)
 that an in-browser agent can call instead of clicking through the UI. It is a
-W3C community-group draft, browser support is experimental, and the API has
-changed between drafts. Treat it as a progressive enhancement, never a
+W3C community-group draft, Chrome runs it only as an origin trial (as of
+November 2026), and the API has changed between releases. Treat it as a progressive enhancement, never a
 substitute for an accessible page, and its absence as an opportunity, not a
 defect.
 
 Before implementing, read the current spec and Chrome's WebMCP docs; don't
-trust remembered API names. Feature-detect, since the entry point has moved
-between drafts (upstream code checks `document.modelContext`, then
-`navigator.modelContext`).
+trust remembered API names. The entry point is `document.modelContext`;
+`navigator.modelContext` was removed in Chrome 152, and `provideContext()`,
+`clearContext()` and `unregisterTool()` are gone (abort the `signal` passed
+to `registerTool()` instead). Existing code using them is a finding.
 
 Safety rules if a site adds tools:
 

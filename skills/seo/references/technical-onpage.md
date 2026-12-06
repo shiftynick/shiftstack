@@ -19,8 +19,8 @@ Google".
 - Redirects go straight to the final URL. Chains and loops are findings.
 - `http://` redirects to `https://`, and one host (`www` or bare) redirects
   to the other, each in a single hop.
-- Very large HTML pages risk having content or JSON-LD cut off. Google caps
-  how much HTML it reads (upstream cites the first 2MB for Googlebot); keep
+- Very large HTML pages risk having content or JSON-LD cut off. Googlebot
+  indexes only the first 2MB of an HTML file, measured uncompressed; keep
   inline images, CSS and scripts out of the HTML.
 
 ## Indexing
@@ -31,7 +31,7 @@ Google".
   pointing to itself. Canonicals don't point to redirects, 404s or
   `noindex` pages.
 - The canonical, robots meta, title and JSON-LD are the same in the raw HTML
-  and the rendered page. Set them in the server HTML: Google doesn't render
+  and the rendered page. Set them in the server HTML: Google may not render
   JavaScript on non-200 pages, and a `noindex` in the raw HTML can stick even
   if JavaScript removes it.
 - Duplicate URLs resolve to one version: trailing slash, upper and lower

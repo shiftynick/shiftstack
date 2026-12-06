@@ -44,19 +44,21 @@ documentation for the type before claiming a page is eligible.
 ## Don't recommend
 
 - `HowTo`: Google dropped how-to rich results in 2023.
-- `FAQPage` for rich results: Google limited FAQ rich results to a few
-  authoritative sites in 2023, and upstream reports they were retired for
-  all sites in May 2026. Leave existing FAQPage markup alone (Low at most);
+- `FAQPage` for rich results: Google stopped showing FAQ rich results
+  from May 7, 2026. Leave existing FAQPage markup alone (Low at most);
   don't add it for a search benefit.
+- `WebSite` `SearchAction` for the sitelinks search box: Google stopped
+  showing it on November 21, 2024. Existing markup is harmless.
 - Review or rating markup about the business itself on its own site
   (self-serving reviews on `Organization` or `LocalBusiness`): it isn't
   eligible for review stars.
 - Fake, invented or undisclosed incentivized reviews, ever.
-- Types Google retired from rich results. Upstream lists
-  `SpecialAnnouncement`, `CourseInfo`, `EstimatedSalary`, `LearningVideo`,
-  `VehicleListing`, `ClaimReview` and Practice Problem as retired in 2025.
-  These are still valid schema.org types, so their presence is Low, not an
-  error.
+- Types Google retired from rich results: Book Actions, `CourseInfo`,
+  `ClaimReview`, `EstimatedSalary`, `LearningVideo`, `SpecialAnnouncement`
+  and `VehicleListing` (phase-out announced June 12, 2025), and Practice
+  Problem (deprecated November 2025). `Dataset` markup now serves only
+  Dataset Search. These are still valid schema.org types, so their presence
+  is Low, not an error.
 
 ## Templates
 
