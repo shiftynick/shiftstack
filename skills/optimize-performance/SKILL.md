@@ -90,8 +90,9 @@ A faster wrong answer is a regression. Before finishing:
 ## 4. Lookup and report
 
 Open [references/recent-facts.md](references/recent-facts.md) only when a
-task touches post-2024 browser, database, runtime or CI details (Lighthouse
-13, web-vitals v5/v6, Safari 26.2, PostgreSQL 18, Go 1.25, zstd, CI noise).
+task touches post-2024 browser, animation/motion, database, runtime or CI
+details (Lighthouse 13, web-vitals v5/v6, Safari 26.2, Scroll/View Timelines,
+PostgreSQL 18, Go 1.25, zstd, CI noise).
 
 Keep the reply concise and direct (match the user's style, no filler
 headings):

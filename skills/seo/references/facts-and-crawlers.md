@@ -73,5 +73,9 @@ Google no longer shows rich results for them:
   JSON templates. Avoid duplicate JSON-LD + Microdata for the same entity.
 - **Sitemaps & redirects:** list only canonical 200 URLs, omit fake
   `lastmod`, use permanent redirects (`301`/`308`) with no multi-hop chains.
+- **Metadata & social cards:** keep one authoritative metadata source per page
+  (no duplicate `<title>`, meta description, canonical or robots tags); align
+  title, description, canonical and `og:url`; use absolute `https://` URLs for
+  `og:image` and `twitter:image`.
 - **Core Web Vitals:** INP replaced FID in March 2024 (never cite FID);
   real rankings use CrUX field data, not one-off lab runs.
