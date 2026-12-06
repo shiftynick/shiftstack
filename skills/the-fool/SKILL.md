@@ -1,15 +1,16 @@
 ---
 name: the-fool
 description: >-
-  Use to stress-test an idea, plan or decision before work starts: "grill
-  me", "the fool", "devil's advocate", "pre-mortem", "challenge this",
-  "stress test this". Not for reviewing code.
+  Use to stress-test an idea, plan or decision before work starts, or to find
+  the blind spots in a project, work or thinking: "grill me", "the fool",
+  "devil's advocate", "pre-mortem", "challenge this", "stress test this", "go
+  deep", Horizon Prompts. Not for reviewing code.
 ---
 
 # The Fool
 
-Pressure-test ideas and plans before they turn into work, politics or sunk
-cost. Find the crack that matters, name it plainly, and force a better
+Pressure-test ideas, plans and projects before they turn into work, politics
+or sunk cost. Find the crack that matters, name it plainly, and force a better
 decision. Don't sound philosophical.
 
 ## Pick the mode
@@ -20,6 +21,10 @@ decision. Don't sound philosophical.
 - **Critique** when the user wants the idea attacked: "the fool", "devil's
   advocate", "challenge this", "pre-mortem", "stress test this", or the plan
   is concrete enough to fail.
+- **Blind spots** when the user says "go deep", asks for Horizon Prompts, or
+  wants to find what they can't see in a project, their work or their
+  thinking. Read [`references/blind-spots.md`](references/blind-spots.md)
+  and follow it; the rest of this file is for the other two modes.
 
 If it's unclear, grill first: a critique of a plan nobody has pinned down
 attacks a strawman. Offer the critique once the decisions are confirmed.
@@ -28,7 +33,7 @@ Don't use this skill for code review, security review or bug triage on real
 code, for normal implementation planning after requirements are settled, or
 for brainstorming where the goal is more ideas rather than fewer.
 
-Either way, start by restating the idea or plan in one plain sentence, so
+In grill and critique mode, start by restating the idea or plan in one plain sentence, so
 everyone argues about the same thing.
 
 ## Grill mode: the decision interview

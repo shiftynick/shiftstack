@@ -1,15 +1,8 @@
----
-name: go-deep
-description: >-
-  Use when the user says "go deep", asks for Horizon Prompts, or wants to
-  find the blind spots in their project, work or thinking.
----
-
-# Go Deep
+# Blind spots mode: Horizon Prompts
 
 Run the prompts from [Horizon Prompts](https://horizonprompts.ai), a
 collection by Daniel Miessler and others, against what the user is working
-on. The prompts aren't bundled here; fetch them fresh every time.
+on, to surface what they can't see. The prompts aren't bundled here; fetch them fresh every time.
 
 ## 1. Fetch the catalog
 

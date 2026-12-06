@@ -14,14 +14,13 @@ folder works in all three harnesses. Take the ones you want.
 
 | Skill | Say | What it does | Needs |
 |---|---|---|---|
-| [`the-fool`](skills/the-fool/SKILL.md) | "grill me", "the fool", "devil's advocate", "pre-mortem" | Stress-tests an idea or plan before work starts: either interviews you one decision at a time, or attacks the plan and ends in Proceed, Revise or Abandon. | Nothing |
+| [`the-fool`](skills/the-fool/SKILL.md) | "grill me", "the fool", "pre-mortem", "go deep" | Stress-tests an idea or plan before work starts: interviews you one decision at a time, attacks the plan and ends in Proceed, Revise or Abandon, or runs the [Horizon Prompts](https://horizonprompts.ai) that fit your project in parallel to surface what you can't see. | Nothing; web access to horizonprompts.ai and subagents for blind-spots mode |
 | [`council`](skills/council/SKILL.md) | "council" | Gets a review from three models from different providers, scores it, and only loops until they're satisfied when you ask. | Subagents on other providers' models (T3 Code's `delegate_task`, or your harness's equivalent) |
 | [`what-do-you-need-from-me`](skills/what-do-you-need-from-me/SKILL.md) | "what do you need from me" | Gathers every decision waiting on you and asks them all at once, written so you can answer after days away. | An ask tool; notes for Claude Code, Codex and Antigravity are included |
 | [`ui-craft`](skills/ui-craft/SKILL.md) | "use ui-craft" | Builds, redesigns, critiques and polishes web UI against a hard quality floor, checked in a real browser. Only runs when named. | Node 18+; Chrome or Chromium for screenshots; `npm install` in `scripts/` |
 | [`t3-hillclimb`](skills/t3-hillclimb/SKILL.md) | "hillclimb" | Improves a candidate in a loop: change it, score it, keep it if it's better, repeat until the bar is met. | T3 Code |
 | [`agent-desktop`](skills/agent-desktop/SKILL.md) | "click in…", "open the app and…" | Drives native Linux desktop apps through the accessibility tree. Written for Omarchy (Hyprland on Wayland). | The [`agent-desktop`](https://www.npmjs.com/package/agent-desktop) CLI |
 | [`deep-dive-research`](skills/deep-dive-research/SKILL.md) | "deep dive research", "research this" | Writes a research brief, sends parallel workers after separate angles with search budgets, checks claims against primary sources, and writes a cited report with an Unresolved section. | Web search; subagents help |
-| [`go-deep`](skills/go-deep/SKILL.md) | "go deep" | Picks the [Horizon Prompts](https://horizonprompts.ai) that fit your project, lets you choose one or many, and runs them in parallel to surface what you can't see, ending in tests, predictions and experiments. | Web access to horizonprompts.ai; subagents help |
 | [`reduce-entropy`](skills/reduce-entropy/SKILL.md) | "reduce entropy" | Long-running autonomous refactor toward one source of truth, one implementation per job and enforced boundaries, in rounds that migrate every caller and delete what they replace. | Git worktrees |
 | [`delete-comments`](skills/delete-comments/SKILL.md) | "delete comments" | Sorts every comment into tautology, excuse, stale or decision; deletes, files issues, writes ADRs, and adds a ratcheting lint rule. | The project's linter; `gh` to file issues |
 | [`earn-your-context`](skills/earn-your-context/SKILL.md) | "earn your context" | Turns agent-facing prose into lints, types and tests, then runs a blinded ablation eval to prove which instructions and skills still earn their place. | Git worktrees; subagents, ideally on two providers |
@@ -105,7 +104,7 @@ them.
   copied unchanged apart from its description.
 - `gemini-api-cli` is Google's, from
   [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) (Apache-2.0).
-- `go-deep` runs [Horizon Prompts](https://horizonprompts.ai), collected by
+- `the-fool`'s blind-spots mode runs [Horizon Prompts](https://horizonprompts.ai), collected by
   Daniel Miessler. The prompts aren't copied here; the skill fetches them.
 - `reduce-entropy`, `delete-comments` and `earn-your-context` turn prompts
   shared on X into skills: by
