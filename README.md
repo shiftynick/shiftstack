@@ -17,7 +17,9 @@ folder works in all three harnesses. Take the ones you want.
 | [`the-fool`](skills/the-fool/SKILL.md) | "grill me", "the fool", "pre-mortem", "go deep" | Stress-tests an idea or plan before work starts: interviews you one decision at a time, attacks the plan and ends in Proceed, Revise or Abandon, or runs the [Horizon Prompts](https://horizonprompts.ai) that fit your project in parallel to surface what you can't see. | Nothing; web access to horizonprompts.ai and subagents for blind-spots mode |
 | [`council`](skills/council/SKILL.md) | "council" | Gets a review from three models from different providers, scores it, and only loops until they're satisfied when you ask. | Subagents on other providers' models (T3 Code's `delegate_task`, or your harness's equivalent) |
 | [`what-do-you-need-from-me`](skills/what-do-you-need-from-me/SKILL.md) | "what do you need from me" | Gathers every decision waiting on you and asks them all at once, written so you can answer after days away. | An ask tool; notes for Claude Code, Codex and Antigravity are included |
-| [`ui-craft`](skills/ui-craft/SKILL.md) | "use ui-craft" | Builds, redesigns, critiques and polishes web UI against a hard quality floor, checked in a real browser. Only runs when named. | Node 18+ (22.12+ for screenshots); Chrome or Chromium for screenshots; `npm install` in `scripts/` |
+| [`ui-craft`](skills/ui-craft/SKILL.md) | "use ui-craft" | Builds, polishes and audits web UI, verified in a real headless browser for overflow, WCAG AA contrast, keyboard focus, touch targets and visual craft, without touching the repo with scratch files. Only runs when named. | Node 22+; Chrome or Chromium |
+| [`optimize-performance`](skills/optimize-performance/SKILL.md) | "make it faster", "slow page", "N+1 queries", "Core Web Vitals" | Profiles the real runtime bottleneck, fixes safe hot-path issues decisively, proves before/after numbers and output equivalence, and leaves contract or UX trade-offs to you. | Nothing; Chrome or Chromium for web traces |
+| [`security-audit`](skills/security-audit/SKILL.md) | "security audit", "is this secure", "find vulnerabilities" | Reviews or fixes trust-boundary vulnerabilities (auth, injection, SSRF, traversal, XSS, secrets, DoS), verifies non-obvious exploits locally, drops false positives and ranks by impact. | Nothing |
 | [`t3-hillclimb`](skills/t3-hillclimb/SKILL.md) | "hillclimb" | Improves a candidate in a loop: change it, score it, keep it if it's better, repeat until the bar is met. | T3 Code |
 | [`agent-desktop`](skills/agent-desktop/SKILL.md) | "click in…", "open the app and…" | Drives native Linux desktop apps through the accessibility tree. Written for Omarchy (Hyprland on Wayland). | The [`agent-desktop`](https://www.npmjs.com/package/agent-desktop) CLI |
 | [`deep-dive-research`](skills/deep-dive-research/SKILL.md) | "deep dive research", "research this" | Writes a research brief, sends parallel workers after separate angles with search budgets, checks claims against primary sources, and writes a cited report with an Unresolved section. | Web search; subagents help |
@@ -88,14 +90,6 @@ them.
   council (MIT).
 - `the-fool`'s grill mode started from
   [mattpocock/skills](https://github.com/mattpocock/skills)' `grill-me` (MIT).
-- `ui-craft` ports material from [impeccable](https://github.com/pbakaus/impeccable)
-  (Apache-2.0), [taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT) and
-  [hallmark](https://github.com/Nutlope/hallmark) (MIT), plus rules from
-  [anti-slop](https://github.com/miqdadbadjuber/anti-slop) (MIT) and Google's
-  [demolab gemini-frontend-design](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design) (Apache-2.0). Their licenses are in
-  [`skills/ui-craft/licenses/`](skills/ui-craft/licenses/), and the synced
-  commits are in [`UPSTREAM.md`](skills/ui-craft/UPSTREAM.md).
-- `seo` is distilled from [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT).
 - `deep-dive-research` adapts the workflow of Google's
   [demolab deep-research](https://github.com/google-gemini/demolab/tree/main/skills/deep-research)
   skill (Apache-2.0).
