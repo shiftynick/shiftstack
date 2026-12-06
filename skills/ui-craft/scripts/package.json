@@ -1,9 +1,0 @@
-{
-  "name": "ui-craft-scripts",
-  "private": true,
-  "type": "module",
-  "description": "Scripts for the ui-craft skill. Only the render tier and capture.mjs need a dependency.",
-  "dependencies": {
-    "puppeteer-core": "26.0.0"
-  }
-}
