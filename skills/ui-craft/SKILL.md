@@ -11,7 +11,7 @@ argument-hint: "[<prompt> | <command> <target>] where command is critique, audit
 
 Builds UI that a good team would ship: a hard floor against the defaults models fall into, a direction committed to rather than averaged, real material instead of decoration, and every result checked in a real browser before it's called done.
 
-`<skill-dir>` is the folder holding this file. Scripts need Node 18+; screenshots also need Chrome or Chromium (set `CHROME_PATH` if it isn't found).
+`<skill-dir>` is the folder holding this file. Scripts need Node 18+; screenshots need Node 22.12+ and Chrome or Chromium (set `CHROME_PATH` if it isn't found).
 
 The files name Claude Code's tools. On another agent, use its equivalent: for `AskUserQuestion`, its question tool (Antigravity's `ask_question`) or one plain chat message, then wait; for a subagent with `run_in_background: false`, its own subagent tool run in the foreground, or do the review yourself in a fresh pass and say it was single-context. Skip the Claude Code hook in `flow.md`.
 
