@@ -94,6 +94,9 @@ unless asked:
    `tab.goto(url)`) for multi-step flows, forms, file uploads, and background
    tabs, or `tab` accessibility methods (`tab.getAXState()`, `tab.click(idx)`)
    for quick steps. Never fall back to coordinate/screenshot clicking.
+   For downloads triggered in Chrome, verify files on disk (e.g. `~/Downloads`)
+   rather than relying on `pw.waitForEvent('download')`, which can time out
+   even after the file lands.
 4. **Preserve tab state & lifecycle:** never call `tab.goto(...)` on a tab
    already at that URL (reloads lose in-progress state). Tabs you created close
    automatically at turn end unless you call `await tab.markDeliverable()` (to
