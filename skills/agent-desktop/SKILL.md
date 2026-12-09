@@ -67,8 +67,9 @@ for flags.
 - **Graceful close.** `close-app` on a native Wayland window returns
   `ACTION_NOT_SUPPORTED`. Ask the user to close it instead.
 - **Web pages and phones.** For web pages and Chrome, use the `browser-use`
-  skill (Codex Chrome plugin) — never `agent-desktop` or `preview_*`. For iOS
-  or Android, use the device tools. Use `agent-desktop` for native desktop apps.
+  skill (Codex Chrome extension via `cua_repl`) — never `agent-desktop` or
+  `preview_*`. For iOS or Android, use the device tools. Use `agent-desktop`
+  for native desktop apps.
 
 ## Updating
 
