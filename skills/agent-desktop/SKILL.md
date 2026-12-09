@@ -66,8 +66,9 @@ for flags.
 - **Keyboard input.** `press --app` only works when the target window is focused.
 - **Graceful close.** `close-app` on a native Wayland window returns
   `ACTION_NOT_SUPPORTED`. Ask the user to close it instead.
-- **Web pages and phones.** For web pages, prefer the browser or preview tools. For
-  iOS or Android, use the device tools. Use agent-desktop for native desktop apps.
+- **Web pages and phones.** For web pages and Chrome, use the `browser-use`
+  skill (Codex Chrome plugin) — never `agent-desktop` or `preview_*`. For iOS
+  or Android, use the device tools. Use `agent-desktop` for native desktop apps.
 
 ## Updating
 
