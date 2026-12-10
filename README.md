@@ -15,6 +15,7 @@ folder works in all three harnesses. Take the ones you want.
 | Skill | Say | What it does | Needs |
 |---|---|---|---|
 | [`the-fool`](skills/the-fool/SKILL.md) | "grill me", "the fool", "pre-mortem", "go deep" | Stress-tests an idea or plan before work starts: interviews you one decision at a time, attacks the plan and ends in Proceed, Revise or Abandon, or runs the [Horizon Prompts](https://horizonprompts.ai) that fit your project in parallel to surface what you can't see. | Nothing; web access to horizonprompts.ai and subagents for blind-spots mode |
+| [`socrates`](skills/socrates/SKILL.md) | "socrates", "teach me", "quiz me", "walk me through this Socratically" | Guided Socratic mentor for software engineering, system architecture, debugging and codebases: stays read-only, gives at most brief factual anchors or `file:line` pointers, asks one concrete question at a time, and finishes with a teach-back. Only runs when explicitly asked. | Nothing |
 | [`council`](skills/council/SKILL.md) | "council" | Gets a review from three models from different providers, scores it, and only loops until they're satisfied when you ask. | Subagents on other providers' models (T3 Code's `delegate_task`, or your harness's equivalent) |
 | [`what-do-you-need-from-me`](skills/what-do-you-need-from-me/SKILL.md) | "what do you need from me" | Gathers every decision waiting on you and asks them all at once, written so you can answer after days away. | An ask tool; notes for Claude Code, Codex and Antigravity are included |
 | [`ui-craft`](skills/ui-craft/SKILL.md) | "use ui-craft" | Builds, polishes and audits web UI, verified in a real headless browser for overflow, WCAG AA contrast, keyboard focus, touch targets and visual craft, without touching the repo with scratch files. Only runs when named. | Node 22+; Chrome or Chromium |
@@ -112,6 +113,8 @@ them.
   [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) (Apache-2.0).
 - `the-fool`'s blind-spots mode runs [Horizon Prompts](https://horizonprompts.ai), collected by
   Daniel Miessler. The prompts aren't copied here; the skill fetches them.
+- `socrates` is an original software-engineering adaptation inspired by Daniel
+  Miessler's [The Socrates Agent](https://danielmiessler.com/blog/the-socrates-agent).
 - `get-lean`'s structure and comments targets (formerly `reduce-entropy` and
   `delete-comments`) and `earn-your-context` turn prompts shared on X into
   skills: by
