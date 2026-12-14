@@ -62,12 +62,31 @@ review credentials, and account emails **outside** repositories (`chmod 600` in
 - **Header and Search Results creative assets (optional; checked 2026-12-14):**
   - Shown only on iOS/iPadOS 27 and later. Without them, search results fall
     back to In-App Events, app previews or up to 3 screenshots.
-  - Not tied to a version: upload them in the app's **Asset Library**
-    (Distribution → App Store → Growth & Marketing → Asset Library), where each
-    asset is reviewed on its own. The version page's *Header and Search
-    Results* tab (under Product Page Information) only previews them, and its
-    drop zone is disabled while the version is Waiting for Review. "No header
-    asset added" there is not a submission blocker.
+  - Upload them in the app's **Asset Library** (Distribution → App Store →
+    Growth & Marketing → Asset Library), then assign them on the version page
+    under Product Page Information → *Header and Search Results* ("Use header
+    asset in search results" for the universal image). Assignment is disabled
+    while the version is Waiting for Review. "No header asset added" is not a
+    submission blocker.
+  - **Standalone-review trap (confirmed 2026-12-14):** an upload goes into its
+    own standalone draft review submission, which locks the asset. Adding the
+    version for review then fails with
+    `STATE_ERROR.BLOCKED_BY_STANDALONE_REVIEW.PRODUCT_PAGE_HEADER_ASSET` (or
+    `...APP_STORE_SEARCH_RESULTS_ASSET`), shown in the UI as "1 or more header
+    assets are already included in another submission". That standalone draft
+    can't be submitted alone either, because it needs an app version in
+    review. What worked:
+    1. While the version is editable, assign the asset on the version page.
+    2. `GET /v1/apps/{id}/reviewSubmissions` shows a `READY_FOR_REVIEW` draft
+       with no platform; `DELETE /v1/reviewSubmissionItems/{itemId}` for the
+       asset's item.
+    3. Create the normal reviewSubmission with the appStoreVersion item and
+       submit it. The version's placements (`PRODUCT_PAGE_HEADER_ASSET`,
+       `APP_STORE_SEARCH_RESULTS_ASSET`, in `DEFAULT_PROFILE`) go into review
+       with it.
+    If the version is already in review, adding creatives means
+    `PATCH /v1/reviewSubmissions/{id}` with `{ canceled: true }` first, which
+    loses its place in the queue; that is the owner's call.
   - **Header:** 3840×1646 PNG (21:9); art safe area 1646×661 at x=1097,
     y=493.
   - **Search Results:** 3:2 JPEG or PNG, 1920×1280 to 3840×2560; at the

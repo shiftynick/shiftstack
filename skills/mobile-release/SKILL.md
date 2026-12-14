@@ -90,9 +90,10 @@ signing/App Links, or store-review submissions.
    stall on export compliance.
 6. **Optional product page creatives:** apps can also have **Header** and
    **Search Results** creative assets, shown only on iOS/iPadOS 27 and later.
-   They are optional, go through the app's Asset Library with their own
-   review, and can be added at any time, even after a version is submitted.
-   Ask the owner whether to make them for a release. Specs and API notes are in
+   They are optional, but ask the owner **before the first submission**:
+   upload and assign them while the version is still editable. Adding them
+   after submitting means cancelling the version's review and losing its place
+   in the queue. Specs, the standalone-review trap and API notes are in
    [references/store-apis-and-gotchas.md](references/store-apis-and-gotchas.md).
 
 ## 4. Android workflow (Gradle → Signed AAB → Play Console)
