@@ -59,6 +59,37 @@ review credentials, and account emails **outside** repositories (`chmod 600` in
   *(Review contact and demo account generally carry over from the previous
   version; App Privacy answers have no public API and must be edited in the
   console.)*
+- **Header and Search Results creative assets (optional; checked 2026-12-14):**
+  - Shown only on iOS/iPadOS 27 and later. Without them, search results fall
+    back to In-App Events, app previews or up to 3 screenshots.
+  - Not tied to a version: upload them in the app's **Asset Library**
+    (Distribution → App Store → Growth & Marketing → Asset Library), where each
+    asset is reviewed on its own. The version page's *Header and Search
+    Results* tab (under Product Page Information) only previews them, and its
+    drop zone is disabled while the version is Waiting for Review. "No header
+    asset added" there is not a submission blocker.
+  - **Header:** 3840×1646 PNG (21:9); art safe area 1646×661 at x=1097,
+    y=493.
+  - **Search Results:** 3:2 JPEG or PNG, 1920×1280 to 3840×2560; at the
+    largest size the art safe area is 2168×1030 at x=836, y=765.
+  - **Universal (one asset for both):** 5244×2950 PNG (16:9); art safe area
+    1402×962 at x=1921, y=660 ("Use header asset in search results").
+  - **Video instead of an image:** same pixel size; MOV, M4V or MP4; 30 or
+    60 fps; 5–30 s; loops and starts muted (the header can be unmuted, search
+    results can't).
+  - Keep key art and short localized text inside the safe area, and extend the
+    background to the canvas edges, which are cropped by device and
+    orientation. Preview each orientation. Apple publishes no maximum file
+    size.
+  - API: `GET /v1/appStoreVersionLocalizations/{id}` has a `placements`
+    relationship returning `appAssetLibraryPlacements` (`mediaType`,
+    `placementType` such as `APP_SCREENSHOT`, `placementGroup` such as
+    `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE`, `state`), and `apps` has an
+    `assetLibrary` relationship. The Asset Library also holds screenshots;
+    `appScreenshotSets` still works for them.
+  - Sources: Apple's [creative assets specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications),
+    [asset best practices](https://developer.apple.com/app-store/asset-best-practices/)
+    and [manage creative assets](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-your-app-store-assets#manage-creative-assets).
 - **XcodeGen gotchas:**
   - XcodeGen silently ignores misplaced keys (for example, `postGenCommand` at
     the top level of `project.yml` is ignored — it belongs under `options:`).
