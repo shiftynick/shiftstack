@@ -88,6 +88,12 @@ signing/App Links, or store-review submissions.
    Xcode Cloud or the lower build number will be rejected. Keep
    `ITSAppUsesNonExemptEncryption: false` in `Info.plist` so builds do not
    stall on export compliance.
+6. **Product page assets before submission:** besides screenshots, prepare the
+   **Header** and **Search Results** assets (App Store Connect → the iOS
+   version → Product Page Information → *Header and Search Results* tab). The
+   page shows "No header asset added" until they exist, and a version can be
+   submitted without them. Details are in
+   [references/store-apis-and-gotchas.md](references/store-apis-and-gotchas.md).
 
 ## 4. Android workflow (Gradle → Signed AAB → Play Console)
 

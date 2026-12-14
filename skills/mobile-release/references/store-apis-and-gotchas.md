@@ -59,6 +59,20 @@ review credentials, and account emails **outside** repositories (`chmod 600` in
   *(Review contact and demo account generally carry over from the previous
   version; App Privacy answers have no public API and must be edited in the
   console.)*
+- **Product page assets (check before submitting):** the version page's
+  Product Page Information has two tabs, *Header and Search Results* and
+  *App Previews and Screenshots*. Header and Search Results are separate
+  creative assets that set the product page header and the search-result
+  card. App Store Connect does not block submission without them, so check
+  that both are added alongside the screenshots.
+  - API (seen 2026-12-14): `GET /v1/appStoreVersionLocalizations/{id}` has a
+    `placements` relationship returning `appAssetLibraryPlacements`
+    (`mediaType`, `placementType` such as `APP_SCREENSHOT`, `placementGroup`
+    such as `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE`, `state`), and `apps` has an
+    `assetLibrary` relationship. Screenshots and the new assets appear to go
+    through an app-level asset library with per-locale placements;
+    `appScreenshotSets` still works for screenshots.
+  - Upload specs (sizes, safe areas, formats) are not documented here yet.
 - **XcodeGen gotchas:**
   - XcodeGen silently ignores misplaced keys (for example, `postGenCommand` at
     the top level of `project.yml` is ignored — it belongs under `options:`).
