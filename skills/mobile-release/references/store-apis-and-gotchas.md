@@ -62,12 +62,39 @@ review credentials, and account emails **outside** repositories (`chmod 600` in
 - **Header and Search Results creative assets (optional; checked 2026-12-14):**
   - Shown only on iOS/iPadOS 27 and later. Without them, search results fall
     back to In-App Events, app previews or up to 3 screenshots.
-  - Not tied to a version: upload them in the app's **Asset Library**
-    (Distribution → App Store → Growth & Marketing → Asset Library), where each
-    asset is reviewed on its own. The version page's *Header and Search
-    Results* tab (under Product Page Information) only previews them, and its
-    drop zone is disabled while the version is Waiting for Review. "No header
-    asset added" there is not a submission blocker.
+  - Upload them in the app's **Asset Library** (Distribution → App Store →
+    Growth & Marketing → Asset Library), then assign them on the version page
+    under Product Page Information → *Header and Search Results* ("Use header
+    asset in search results" for the universal image). Assignment is disabled
+    while the version is Waiting for Review. "No header asset added" is not a
+    submission blocker.
+  - **Standalone-review trap (confirmed 2026-12-14):** an upload goes into its
+    own standalone draft review submission, which locks the asset. Adding the
+    version for review then fails with
+    `STATE_ERROR.BLOCKED_BY_STANDALONE_REVIEW.PRODUCT_PAGE_HEADER_ASSET` (or
+    `...APP_STORE_SEARCH_RESULTS_ASSET`), shown in the UI as "1 or more header
+    assets are already included in another submission". That standalone draft
+    can't be submitted alone either, because it needs an app version in
+    review. What worked:
+    1. While the version is editable, assign the asset on the version page.
+    2. `GET /v1/apps/{id}/reviewSubmissions` shows a `READY_FOR_REVIEW` draft
+       with no platform; `DELETE /v1/reviewSubmissionItems/{itemId}` for the
+       asset's item.
+    3. Create the normal reviewSubmission with the appStoreVersion item and
+       submit it. The version's placements (`PRODUCT_PAGE_HEADER_ASSET`,
+       `APP_STORE_SEARCH_RESULTS_ASSET`, in `DEFAULT_PROFILE`) go into review
+       with it.
+    If the version is already in review, adding creatives means
+    `PATCH /v1/reviewSubmissions/{id}` with `{ canceled: true }` first, which
+    loses its place in the queue; that is the owner's call.
+  - **Later versions inherit placements (seen 2026-12-15):** a new
+    appStoreVersion's localization `placements` already carry the previous
+    version's screenshots, header and search assets (all `ACTIVE`), so they
+    don't need re-assigning or a standalone submission.
+  - **Reusing the leftover draft:** the empty standalone reviewSubmission left
+    after the fix above (`READY_FOR_REVIEW`, no items) can carry the next
+    version: `POST /v1/reviewSubmissionItems` with the new appStoreVersion,
+    then `PATCH /v1/reviewSubmissions/{id}` with `{ submitted: true }`.
   - **Header:** 3840×1646 PNG (21:9); art safe area 1646×661 at x=1097,
     y=493.
   - **Search Results:** 3:2 JPEG or PNG, 1920×1280 to 3840×2560; at the
@@ -113,6 +140,13 @@ review credentials, and account emails **outside** repositories (`chmod 600` in
 - **Universal links in iOS Simulator:** `simctl openurl` with an `https://`
   link opens Safari rather than launching the app directly; tap Safari's top
   `OPEN` banner to hand off to the app.
+- **Unsigned simulator builds and the keychain:** builds made with
+  `CODE_SIGNING_ALLOWED=NO` may have no keychain access, so `SecItemAdd`
+  fails silently. An app that keeps its server identity in the keychain then
+  makes a new identity on every call, spreading test data across several live
+  server accounts that "delete my data" won't all reach. Keep identity keys in
+  a fallback store too (memory plus `UserDefaults`), and delete test accounts
+  created on live servers after simulator checks.
 - **OS upgrades & brittle tests:** major iOS/Android releases frequently expose
   timing races and expired fixed-date fixtures; avoid hardcoded dates that rot
   after 90 days.
