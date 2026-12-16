@@ -87,6 +87,14 @@ review credentials, and account emails **outside** repositories (`chmod 600` in
     If the version is already in review, adding creatives means
     `PATCH /v1/reviewSubmissions/{id}` with `{ canceled: true }` first, which
     loses its place in the queue; that is the owner's call.
+  - **Later versions inherit placements (seen 2026-12-15):** a new
+    appStoreVersion's localization `placements` already carry the previous
+    version's screenshots, header and search assets (all `ACTIVE`), so they
+    don't need re-assigning or a standalone submission.
+  - **Reusing the leftover draft:** the empty standalone reviewSubmission left
+    after the fix above (`READY_FOR_REVIEW`, no items) can carry the next
+    version: `POST /v1/reviewSubmissionItems` with the new appStoreVersion,
+    then `PATCH /v1/reviewSubmissions/{id}` with `{ submitted: true }`.
   - **Header:** 3840×1646 PNG (21:9); art safe area 1646×661 at x=1097,
     y=493.
   - **Search Results:** 3:2 JPEG or PNG, 1920×1280 to 3840×2560; at the
@@ -132,6 +140,13 @@ review credentials, and account emails **outside** repositories (`chmod 600` in
 - **Universal links in iOS Simulator:** `simctl openurl` with an `https://`
   link opens Safari rather than launching the app directly; tap Safari's top
   `OPEN` banner to hand off to the app.
+- **Unsigned simulator builds and the keychain:** builds made with
+  `CODE_SIGNING_ALLOWED=NO` may have no keychain access, so `SecItemAdd`
+  fails silently. An app that keeps its server identity in the keychain then
+  makes a new identity on every call, spreading test data across several live
+  server accounts that "delete my data" won't all reach. Keep identity keys in
+  a fallback store too (memory plus `UserDefaults`), and delete test accounts
+  created on live servers after simulator checks.
 - **OS upgrades & brittle tests:** major iOS/Android releases frequently expose
   timing races and expired fixed-date fixtures; avoid hardcoded dates that rot
   after 90 days.
