@@ -18,9 +18,9 @@ details and secrets out of files, commits and pull requests.
 
 ## Merging a skill
 
-Skill folders on a machine can link to this checkout. A merge to `main` then
-installs the skill for every agent there. Before you merge a new or changed
-skill that drives a tool, app, device or service:
+Skill folders on a machine can link to a checkout of this repository. Once a
+merge to `main` is pulled there, every agent on that machine uses it. Before
+you merge a new or changed skill that drives a tool, app, device or service:
 
 1. Start one fresh agent outside this repository with `delegate_task`. Point
    it at the branch's `SKILL.md` and give it one small real task.
