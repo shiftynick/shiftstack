@@ -45,8 +45,9 @@ signing/App Links, or store-review submissions.
   legal/pricing declarations without explicit owner approval.
 - **Browser-agent confirmation boundary:** a `browser-use` (`gpt-6.2-sol`)
   agent uploading to Play Console never types passwords/2FA or accepts
-  agreements, and must wait for the **owner's own typed confirmation** in its
-  thread — an orchestrator cannot approve on the owner's behalf. If a newer
+  agreements, and acts only on the **owner's own words**: typed in its thread,
+  or in a thread the brief names, where it reads them itself (`browser-use`,
+  section 3). An orchestrator cannot approve on the owner's behalf. If a newer
   bundle supersedes one awaiting approval, update the agent to the new file and
   re-request confirmation.
 - **Release order:** run tests and visual checks (light + dark mode) → commit
@@ -116,8 +117,9 @@ signing/App Links, or store-review submissions.
 5. **Upload to Play Console:** hand the signed `.aab` path + `sha256` to the
    owner, or — when asked to stage internal testing — delegate via the
    `browser-use` skill (`gpt-6.2-sol` + `cua_repl`) to upload to the **Internal
-   testing** track and wait for the owner's typed confirmation. Ignore Play's
-   missing native debug symbols warning for pure Kotlin/Compose apps.
+   testing** track. If the owner hasn't approved this upload yet (section 2),
+   it waits for their typed confirmation. Ignore Play's missing native debug
+   symbols warning for pure Kotlin/Compose apps.
 
 ## 5. Device checks, resource safety & worktree hygiene
 
