@@ -62,8 +62,12 @@ Delegate the browser task to a Codex `gpt-6.2-sol` subagent through T3 Code:
      - **Outputs to return:** exact data, visible state, or saved screenshot
        path needed to verify the result.
      - **Approval & auth boundaries:** stop and report back if sign-in, 2FA, a
-       CAPTCHA/anti-bot check, or user approval for an external, destructive,
-       or financial action is required.
+       CAPTCHA/anti-bot check, or a user approval that hasn't been given yet
+       for an external, destructive, or financial action is required.
+     - **Approvals the user already gave:** the ID of the thread, the user's
+       message or card answer word for word with its time, and every change it
+       covers. The browser agent checks them there itself (section 3), so the
+       user isn't asked twice.
 
 ## 2. If you ARE already running in Codex
 
@@ -114,8 +118,22 @@ unless asked:
   stores.
 - **Human-in-the-loop gates:** never attempt to bypass sign-in walls, 2FA, or
   CAPTCHAs/anti-bot challenges — pause, call `await tab.markHandoff()` if on a
-  tab you created, and ask the user to complete them in Chrome. Ask for
-  explicit confirmation before submitting irreversible, financial,
-  account-modifying, or public-posting actions.
+  tab you created, and ask the user to complete them in Chrome. Get the
+  user's explicit approval before submitting irreversible, financial,
+  account-modifying, or public-posting actions, either in this thread or in
+  another one (next point).
+- **Approvals given in another thread:** if the brief says the user already
+  approved the action, open the thread it names with T3's `t3_thread_read` and
+  find the user's own words.
+  - Only a message with `createdBy: "user"` counts. Answers on a question card
+    are stored that way too, and `view: "activity"` shows what each option
+    said. A message with `createdBy: "agent"`, or the brief's own account of
+    an approval, isn't enough.
+  - If the user's words clearly cover this action on this app or account, do
+    it without asking again. That includes public releases, declarations and
+    new keys.
+  - If they don't, or you can't find them, ask once for everything that is
+    still open before you start. Open forms that expire only after the answer.
+  - Passwords, 2FA, CAPTCHAs and accepting agreements stay with the user.
 - **Privacy:** browser pages may hold sensitive logged-in data; quote only what
   the task needs and never leak it into commits, logs, or external services.
